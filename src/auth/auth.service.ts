@@ -1,32 +1,37 @@
 import { Injectable, UnauthorizedException } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
-import { UsersService } from '../user/user.service';
-import { User } from '../user/user.entity';
+import { OperatorsService } from '../operators/operators.service';
+import { Operator } from '../operators/operators.entity';
 import * as bcrypt from 'bcrypt';
 
 @Injectable()
 export class AuthService {
   constructor(
-    private readonly usersService: UsersService,
+    private readonly operatorService: OperatorsService,
     private readonly jwtService: JwtService,
   ) {}
 
-  async validateUser(username: string, password: string) {
-    const user = await this.usersService.findByUsername(username);
-    if (!user || !(await bcrypt.compare(password, user.password_hash))) {
+  async validateUser(username: string, password: string): Promise<Operator> {
+    const operator =
+      await this.operatorService.findByUsernameWithRole(username);
+
+    if (!operator || !(await bcrypt.compare(password, operator.password))) {
       throw new UnauthorizedException('Invalid credentials');
     }
-    return user;
-  }
 
-  login(user: User) {
+    return operator;
+  }
+  login(operator: Operator) {
     const payload = {
-      username: user.username,
-      sub: user.id,
-      operator_id: user.operator_id,
-      server_config_id: user.server_config_id,
-      config_code_override: user.config_code_override,
+      username: operator.username,
+      sub: operator.operator_id,
+      role: operator.role?.role_name || null,
     };
-    return { access_token: this.jwtService.sign(payload) };
+
+    return {
+      access_token: this.jwtService.sign(payload),
+      username: operator.username,
+      role_name: operator.role?.role_name || null,
+    };
   }
 }
