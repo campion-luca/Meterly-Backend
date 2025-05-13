@@ -11,6 +11,13 @@ import { EntityConfig } from './entities/entities.entity';
 import { Contract } from './contracts/contracts.entity';
 import { Company } from './company/company.entity';
 import { LoadAssignmentModule } from './load-assignment/load-assignment.module';
+import { UserModule } from './operators/operators.module';
+import { CompanyModule } from './company/company.module';
+import { ContractModule } from './contracts/contracts.module';
+import { EntityConfigModule } from './entities/entities.module';
+import { LoadModule } from './loads/loads.module';
+import { RolesModule } from './roles/roles.module';
+import { WorkModule } from './works/works.module';
 
 @Module({
   imports: [
@@ -18,7 +25,17 @@ import { LoadAssignmentModule } from './load-assignment/load-assignment.module';
       isGlobal: true,
     }),
     TypeOrmModule.forRootAsync({
-      imports: [ConfigModule, LoadAssignmentModule],
+      imports: [
+        ConfigModule,
+        LoadAssignmentModule,
+        UserModule,
+        CompanyModule,
+        ContractModule,
+        EntityConfigModule,
+        LoadModule,
+        RolesModule,
+        WorkModule,
+      ],
       useFactory: (configService: ConfigService) => ({
         type: 'postgres',
         host: configService.get<string>('DB_HOST'),
