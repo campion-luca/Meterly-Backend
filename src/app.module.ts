@@ -18,6 +18,14 @@ import { EntityConfigModule } from './entities/entities.module';
 import { LoadModule } from './loads/loads.module';
 import { RolesModule } from './roles/roles.module';
 import { WorkModule } from './works/works.module';
+import { Utenza } from './utenze/utenze.entity';
+import { Visita } from './visite/visite.entity';
+import { VisiteExtra } from './visite-extra/visite-extra.entity';
+import { State } from './states/states.entity';
+import { UtenzeModule } from './utenze/utenze.module';
+import { VisiteModule } from './visite/visite.module';
+import { VisiteExtraModule } from './visite-extra/visite-extra.module';
+import { StatesModule } from './states/states.module';
 
 @Module({
   imports: [
@@ -35,6 +43,10 @@ import { WorkModule } from './works/works.module';
         LoadModule,
         RolesModule,
         WorkModule,
+        UtenzeModule,
+        VisiteModule,
+        VisiteExtraModule,
+        StatesModule,
       ],
       useFactory: (configService: ConfigService) => ({
         type: 'postgres',
@@ -52,6 +64,10 @@ import { WorkModule } from './works/works.module';
           EntityConfig,
           Contract,
           Company,
+          Utenza,
+          Visita,
+          VisiteExtra,
+          State,
         ],
         synchronize: false,
       }),

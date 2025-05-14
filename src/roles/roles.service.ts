@@ -11,7 +11,7 @@ export class RolesService {
   ) {}
 
   async findAll(): Promise<Role[]> {
-    return this.rolesRepository.find({ relations: ['operators'] });
+    return this.rolesRepository.find();
   }
 
   async findOne(id: string): Promise<Role> {

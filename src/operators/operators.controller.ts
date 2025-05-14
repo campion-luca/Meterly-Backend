@@ -9,6 +9,7 @@ import {
 } from '@nestjs/common';
 import { OperatorsService } from './operators.service';
 import { Operator } from './operators.entity';
+import { CreateOperatorDto } from './dto/create-operator.dto';
 
 @Controller('operators')
 export class OperatorsController {
@@ -25,8 +26,8 @@ export class OperatorsController {
   }
 
   @Post()
-  create(@Body() operatorData: Partial<Operator>): Promise<Operator> {
-    return this.operatorsService.create(operatorData);
+  create(@Body() createOperatorDto: CreateOperatorDto) {
+    return this.operatorsService.create(createOperatorDto);
   }
 
   @Put(':id')
