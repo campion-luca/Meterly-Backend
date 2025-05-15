@@ -1,4 +1,4 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { OperatorsContracts } from './operators-contracts.entity';
@@ -7,43 +7,37 @@ import { OperatorsContracts } from './operators-contracts.entity';
 export class OperatorsContractsService {
   constructor(
     @InjectRepository(OperatorsContracts)
-    private readonly OperatorsContractsRepository: Repository<OperatorsContracts>,
+    private readonly operatorsContractsRepository: Repository<OperatorsContracts>,
   ) {}
 
   async findAll(): Promise<OperatorsContracts[]> {
-    return this.OperatorsContractsRepository.find({
-        relations: ['load', 'operator'],
-    });
+    return this.operatorsContractsRepository.find();
   }
 
-  async findOne(id: number): Promise<OperatorsContracts> {
-    const assignment = await this.OperatorsContractsRepository.findOne({
-      where: { operator_id: id },
-      relations: ['load', 'operator'],
-    });
-    if (!assignment) {
-      throw new NotFoundException(`OperatorsContracts ${id} not found`);
-    }
-    return assignment;
-  }
-
-  async create(data: Partial<OperatorsContracts>): Promise<OperatorsContracts> {
-    const newAssignment = this.OperatorsContractsRepository.create(data);
-    return this.OperatorsContractsRepository.save(newAssignment);
-  }
-
-  async update(
-    id: number,
-    data: Partial<OperatorsContracts>,
+  async create(
+    operatorId: string,
+    contractId: string,
   ): Promise<OperatorsContracts> {
-    await this.OperatorsContractsRepository.update(id, data);
-    return this.findOne(id);
+    const newRelation = this.operatorsContractsRepository.create({
+      operatorId,
+      contractId,
+    });
+    return this.operatorsContractsRepository.save(newRelation);
   }
 
-  async remove(id: number): Promise<void> {
-    const result = await this.OperatorsContractsRepository.delete(id);
-    if (result.affected === 0) {
-      throw new NotFoundException(`OperatorsContracts ${id} not found`);
-    }
+  async delete(operatorId: string, contractId: string): Promise<void> {
+    await this.operatorsContractsRepository.delete({ operatorId, contractId });
+  }
+
+  async findByOperator(operatorId: string): Promise<OperatorsContracts[]> {
+    return this.operatorsContractsRepository.find({
+      where: { operatorId },
+    });
+  }
+
+  async findByContract(contractId: string): Promise<OperatorsContracts[]> {
+    return this.operatorsContractsRepository.find({
+      where: { contractId },
+    });
   }
 }

@@ -1,45 +1,43 @@
-// PARTE MIA ------------------------------------------------------
 import {
   Controller,
   Get,
   Post,
-  Body,
-  Param,
-  Put,
   Delete,
+  Query,
+  Param,
+  Body,
 } from '@nestjs/common';
 import { OperatorsContractsService } from './operators-contracts.service';
-import { OperatorsContracts } from './operators-contracts.entity';
 
-@Controller('load-contracts')
+@Controller('operators-contracts')
 export class OperatorsContractsController {
   constructor(private readonly service: OperatorsContractsService) {}
 
   @Get()
-  findAll(): Promise<OperatorsContracts[]> {
+  findAll() {
     return this.service.findAll();
   }
 
-  @Get(':id')
-  findOne(@Param('id') id: number): Promise<OperatorsContracts> {
-    return this.service.findOne(id);
+  @Get('by-operator/:operatorId')
+  findByOperator(@Param('operatorId') operatorId: string) {
+    return this.service.findByOperator(operatorId);
+  }
+
+  @Get('by-contract/:contractId')
+  findByContract(@Param('contractId') contractId: string) {
+    return this.service.findByContract(contractId);
   }
 
   @Post()
-  create(@Body() data: Partial<OperatorsContracts>): Promise<OperatorsContracts> {
-    return this.service.create(data);
+  create(@Body() body: { operatorId: string; contractId: string }) {
+    return this.service.create(body.operatorId, body.contractId);
   }
 
-  @Put(':id')
-  update(
-    @Param('id') id: number,
-    @Body() data: Partial<OperatorsContracts>,
-  ): Promise<OperatorsContracts> {
-    return this.service.update(id, data);
-  }
-
-  @Delete(':id')
-  remove(@Param('id') id: number): Promise<void> {
-    return this.service.remove(id);
+  @Delete()
+  delete(
+    @Query('operatorId') operatorId: string,
+    @Query('contractId') contractId: string,
+  ) {
+    return this.service.delete(operatorId, contractId);
   }
 }

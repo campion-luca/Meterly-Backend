@@ -26,6 +26,8 @@ import { UtenzeModule } from './utenze/utenze.module';
 import { VisiteModule } from './visite/visite.module';
 import { VisiteExtraModule } from './visite-extra/visite-extra.module';
 import { StatesModule } from './states/states.module';
+import { OperatorsContractsModule } from './operators-contracts/operators-contracts.module';
+import { OperatorsContracts } from './operators-contracts/operators-contracts.entity';
 
 @Module({
   imports: [
@@ -47,6 +49,7 @@ import { StatesModule } from './states/states.module';
         VisiteModule,
         VisiteExtraModule,
         StatesModule,
+        OperatorsContractsModule,
       ],
       useFactory: (configService: ConfigService) => ({
         type: 'postgres',
@@ -68,6 +71,7 @@ import { StatesModule } from './states/states.module';
           Visita,
           VisiteExtra,
           State,
+          OperatorsContracts,
         ],
         synchronize: false,
       }),

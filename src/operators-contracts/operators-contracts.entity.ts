@@ -1,15 +1,20 @@
-import { Contract } from 'src/contracts/contracts.entity';
-import { Operator } from 'src/operators/operators.entity';
-import { Entity, PrimaryColumn, Column } from 'typeorm';
+import { Entity, ManyToOne, JoinColumn, PrimaryColumn } from 'typeorm';
+import { Contract } from '../contracts/contracts.entity';
+import { Operator } from '../operators/operators.entity';
 
-@Entity({ schema: 'core', name: 'operators_contracts' })
+@Entity({ name: 'operators_contracts', schema: 'config' })
 export class OperatorsContracts {
+  @PrimaryColumn({ name: 'operator_id', type: 'varchar', length: 30 })
+  operatorId: string;
 
-  @ManyToOne(() => Operator, (operator) => operator.assignments)
+  @PrimaryColumn({ name: 'contract_id', type: 'varchar', length: 10 })
+  contractId: string;
+
+  @ManyToOne(() => Operator, { onDelete: 'CASCADE' })
   @JoinColumn({ name: 'operator_id' })
   operator: Operator;
 
-  @ManyToOne(() => Contract, (contracts) => contracts.assignments)
+  @ManyToOne(() => Contract, { onDelete: 'CASCADE' })
   @JoinColumn({ name: 'contract_id' })
-  load: Contract;
+  contract: Contract;
 }
