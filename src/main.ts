@@ -22,8 +22,8 @@ async function bootstrap() {
   );
 
   const config = new DocumentBuilder()
-    .setTitle('Your API Title')
-    .setDescription('API documentation')
+    .setTitle('Meterly API')
+    .setDescription('Documentazione delle API attraverso Swagger')
     .setVersion('1.0')
     .addBearerAuth()
     .build();
