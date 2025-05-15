@@ -6,6 +6,7 @@ import {
   Query,
   Param,
   Body,
+  Headers,
 } from '@nestjs/common';
 import { OperatorsContractsService } from './operators-contracts.service';
 
@@ -14,7 +15,8 @@ export class OperatorsContractsController {
   constructor(private readonly service: OperatorsContractsService) {}
 
   @Get()
-  findAll() {
+  findAll(@Headers('x-tenant') myHeader: string) {
+    console.log(myHeader);
     return this.service.findAll();
   }
 
