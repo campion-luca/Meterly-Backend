@@ -1,17 +1,17 @@
 import { Injectable, UnauthorizedException } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
-import { OperatorsService } from '../operators/operators.service';
-import { Operator } from '../operators/operators.entity';
+import { UserService } from '../users/user.service';
+import { User } from '../users/user.entity';
 import * as bcrypt from 'bcrypt';
 
 @Injectable()
 export class AuthService {
   constructor(
-    private readonly operatorService: OperatorsService,
+    private readonly operatorService: UserService,
     private readonly jwtService: JwtService,
   ) {}
 
-  async validateUser(username: string, password: string): Promise<Operator> {
+  async validateUser(username: string, password: string): Promise<User> {
     const operator =
       await this.operatorService.findByUsernameWithRole(username);
 
@@ -21,10 +21,10 @@ export class AuthService {
 
     return operator;
   }
-  login(operator: Operator) {
+  login(operator: User) {
     const payload = {
       username: operator.username,
-      sub: operator.operator_id,
+      sub: operator.user_id,
       role: operator.role?.role_name || null,
     };
 

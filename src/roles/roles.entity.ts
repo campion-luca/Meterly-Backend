@@ -1,14 +1,15 @@
-import { Entity, PrimaryColumn, Column, OneToMany } from 'typeorm';
-import { Operator } from '../operators/operators.entity';
+import { Entity, PrimaryGeneratedColumn, Column, OneToMany } from 'typeorm';
+import { User } from '../users/user.entity';
 
-@Entity({ schema: 'auth', name: 'roles' })
+@Entity({ schema: 'core', name: 'roles' })
 export class Role {
-  @PrimaryColumn()
-  role_id: string;
+  @PrimaryGeneratedColumn()
+  role_id: number;
 
-  @Column()
+  @Column({ length: 50 })
   role_name: string;
 
-  @OneToMany(() => Operator, (operator) => operator.role)
-  operators: Operator[];
+  @OneToMany(() => User, user => user.role)
+  users: User[];
 }
+

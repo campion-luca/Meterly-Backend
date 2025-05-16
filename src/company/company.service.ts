@@ -14,9 +14,9 @@ export class CompanyService {
     return this.companyRepository.find({ relations: ['entities'] });
   }
 
-  async findOne(code: string): Promise<Company> {
+  async findOne(code: number): Promise<Company> {
     const company = await this.companyRepository.findOne({
-      where: { company_code: code },
+      where: { company_id: code },
       relations: ['entities'],
     });
     if (!company)
@@ -29,7 +29,7 @@ export class CompanyService {
     return this.companyRepository.save(company);
   }
 
-  async update(code: string, data: Partial<Company>): Promise<Company> {
+  async update(code: number, data: Partial<Company>): Promise<Company> {
     const company = await this.findOne(code);
     Object.assign(company, data);
     return this.companyRepository.save(company);

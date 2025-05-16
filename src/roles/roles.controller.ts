@@ -20,7 +20,7 @@ export class RolesController {
   }
 
   @Get(':id')
-  findOne(@Param('id') id: string): Promise<Role> {
+  findOne(@Param('id') id: number): Promise<Role> {
     return this.rolesService.findOne(id);
   }
 
@@ -30,7 +30,7 @@ export class RolesController {
   }
 
   @Put(':id')
-  update(@Param('id') id: string, @Body() data: Partial<Role>): Promise<Role> {
+  update(@Param('id') id: number, @Body() data: Partial<Role>): Promise<Role> {
     return this.rolesService.update(id, data);
   }
 

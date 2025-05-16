@@ -14,7 +14,7 @@ export class RolesService {
     return this.rolesRepository.find();
   }
 
-  async findOne(id: string): Promise<Role> {
+  async findOne(id: number): Promise<Role> {
     const role = await this.rolesRepository.findOne({
       where: { role_id: id },
       relations: ['operators'],
@@ -28,7 +28,7 @@ export class RolesService {
     return this.rolesRepository.save(role);
   }
 
-  async update(id: string, data: Partial<Role>): Promise<Role> {
+  async update(id: number, data: Partial<Role>): Promise<Role> {
     const role = await this.findOne(id);
     Object.assign(role, data);
     return this.rolesRepository.save(role);

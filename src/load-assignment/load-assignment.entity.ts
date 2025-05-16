@@ -1,14 +1,16 @@
 import {
-  Column,
   Entity,
-  JoinColumn,
-  ManyToOne,
   PrimaryGeneratedColumn,
+  Column,
+  ManyToOne,
+  JoinColumn,
+  Unique,
 } from 'typeorm';
 import { Load } from '../loads/loads.entity';
-import { Operator } from '../operators/operators.entity';
+import { User } from '../users/user.entity';
 
-@Entity({ schema: 'core', name: 'load_assignments' })
+@Entity({ schema: 'operations', name: 'load_assignments' })
+@Unique(['load', 'user'])
 export class LoadAssignment {
   @PrimaryGeneratedColumn()
   assignment_id: number;
@@ -17,13 +19,13 @@ export class LoadAssignment {
   @JoinColumn({ name: 'load_id' })
   load: Load;
 
-  @ManyToOne(() => Operator, (operator) => operator.assignments)
-  @JoinColumn({ name: 'operator_id' })
-  operator: Operator;
+  @ManyToOne(() => User, (user) => user.loadAssignments)
+  @JoinColumn({ name: 'user_id' })
+  user: User;
 
-  @Column({ nullable: true })
-  assigned_date: Date;
+  @Column({ type: 'date', nullable: true })
+  assigned_date: string;
 
-  @Column({ nullable: true })
-  deassigned_date: Date;
+  @Column({ type: 'date', nullable: true })
+  deassigned_date: string;
 }

@@ -5,16 +5,16 @@ import {
   ManyToOne,
   JoinColumn,
 } from 'typeorm';
-import { Operator } from '../operators/operators.entity';
+import { User } from '../users/user.entity';
 
 @Entity({ schema: 'core', name: 'visiteextra' })
 export class VisiteExtra {
   @PrimaryGeneratedColumn({ name: 'idvisita' })
   idVisita: number;
 
-  @ManyToOne(() => Operator)
+  @ManyToOne(() => User)
   @JoinColumn({ name: 'matropervisi' })
-  operatore: Operator;
+  operatore: User;
 
   @Column({ name: 'tipolevisita', type: 'char', length: 1 })
   tipolevisita: string;

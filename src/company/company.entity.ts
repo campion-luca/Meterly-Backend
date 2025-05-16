@@ -1,23 +1,23 @@
-import { Column, Entity, OneToMany, PrimaryColumn } from 'typeorm';
-import { EntityConfig } from '../entities/entities.entity';
+import { Entity, PrimaryGeneratedColumn, Column, OneToMany } from 'typeorm';
+import { ContractingAuthority } from '../contracting-authority/contracting-authority.entity';
 
-@Entity({ schema: 'config', name: 'company' })
+@Entity({ schema: 'procurement', name: 'companies' })
 export class Company {
-  @PrimaryColumn()
-  company_code: string;
+  @PrimaryGeneratedColumn()
+  company_id: number;
 
-  @Column()
+  @Column({ length: 255 })
   company_name: string;
 
-  @Column({ nullable: true })
+  @Column({ length: 50, nullable: true })
   tax_code: string;
 
-  @Column({ nullable: true })
+  @Column({ length: 100, nullable: true })
   email: string;
 
-  @Column({ nullable: true })
+  @Column({ length: 50, nullable: true })
   phone: string;
 
-  @OneToMany(() => EntityConfig, (entity) => entity.company)
-  entities: EntityConfig[];
+  @OneToMany(() => ContractingAuthority, (ca) => ca.company)
+  authorities: ContractingAuthority[];
 }

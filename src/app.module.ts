@@ -2,32 +2,33 @@ import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { AuthModule } from './auth/auth.module';
-import { Operator } from './operators/operators.entity';
+import { User } from './users/user.entity';
 import { Role } from './roles/roles.entity';
-import { Work } from './works/works.entity';
+import { Work } from './work/work.entity';
 import { Load } from './loads/loads.entity';
 import { LoadAssignment } from './load-assignment/load-assignment.entity';
-import { EntityConfig } from './entities/entities.entity';
-import { Contract } from './contracts/contracts.entity';
+import { ContractingAuthority } from './contracting-authority/contracting-authority.entity';
+import { Procurement } from './procurement/procurement.entity';
 import { Company } from './company/company.entity';
 import { LoadAssignmentModule } from './load-assignment/load-assignment.module';
-import { UserModule } from './operators/operators.module';
+import { UserModule } from './users/user.module';
 import { CompanyModule } from './company/company.module';
-import { ContractModule } from './contracts/contracts.module';
-import { EntityConfigModule } from './entities/entities.module';
+import { ContractModule } from './procurement/procurement.module';
+import { EntityConfigModule } from './contracting-authority/contracting-authority.module';
 import { LoadModule } from './loads/loads.module';
 import { RolesModule } from './roles/roles.module';
-import { WorkModule } from './works/works.module';
-import { Utenza } from './utenze/utenze.entity';
-import { Visita } from './visite/visite.entity';
-import { VisiteExtra } from './visite-extra/visite-extra.entity';
-import { State } from './states/states.entity';
-import { UtenzeModule } from './utenze/utenze.module';
-import { VisiteModule } from './visite/visite.module';
-import { VisiteExtraModule } from './visite-extra/visite-extra.module';
-import { StatesModule } from './states/states.module';
-import { OperatorsContractsModule } from './operators-contracts/operators-contracts.module';
-import { OperatorsContracts } from './operators-contracts/operators-contracts.entity';
+import { WorkModule } from './work/work.module';
+import { Utility } from './utilities/utenze.entity';
+import { Visit } from './visit/visit.entity';
+import { State } from './utility_status/states.entity';
+import { UtenzeModule } from './utilities/utenze.module';
+import { VisitModule } from './visit/visit.module';
+import { StatesModule } from './utility_status/states.module';
+import { UserProcurementModule } from './user-procurement/user-procurement.module';
+import { UserProcurement } from './user-procurement/user-procurement.entity';
+import { UserMasterData } from './user-master-data/user-master-data.entity';
+import { UserAccessLog } from './user-access-log/user-access-log.entity';
+import { EmploymentContract } from './employment-contract/employment-contract.entity';
 
 @Module({
   imports: [
@@ -43,13 +44,13 @@ import { OperatorsContracts } from './operators-contracts/operators-contracts.en
         ContractModule,
         EntityConfigModule,
         LoadModule,
+        Procurement,
         RolesModule,
         WorkModule,
         UtenzeModule,
-        VisiteModule,
-        VisiteExtraModule,
+        VisitModule,
         StatesModule,
-        OperatorsContractsModule,
+        UserProcurementModule,
       ],
       useFactory: (configService: ConfigService) => ({
         type: 'postgres',
@@ -59,19 +60,21 @@ import { OperatorsContracts } from './operators-contracts/operators-contracts.en
         password: configService.get<string>('DB_PASSWORD'),
         database: configService.get<string>('DB_DATABASE'),
         entities: [
-          Operator,
+          User,
           Role,
           Work,
           Load,
           LoadAssignment,
-          EntityConfig,
-          Contract,
+          ContractingAuthority,
+          Procurement,
           Company,
-          Utenza,
-          Visita,
-          VisiteExtra,
+          Utility,
+          UserMasterData,
+          EmploymentContract,
+          UserAccessLog,
+          Visit,
           State,
-          OperatorsContracts,
+          UserProcurement,
         ],
         synchronize: false,
       }),

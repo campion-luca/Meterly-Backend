@@ -1,0 +1,45 @@
+import {
+  Controller,
+  Get,
+  Post,
+  Put,
+  Delete,
+  Param,
+  Body,
+} from '@nestjs/common';
+import { UserService } from './user.service';
+import { User } from './user.entity';
+import { CreateOperatorDto } from './dto/create-operator.dto';
+
+@Controller('operators')
+export class UserController {
+  constructor(private readonly operatorsService: UserService) {}
+
+  @Get()
+  findAll(): Promise<User[]> {
+    return this.operatorsService.findAll();
+  }
+
+  @Get(':id')
+  findOne(@Param('id') id: number): Promise<User> {
+    return this.operatorsService.findOne(id);
+  }
+
+  @Post()
+  create(@Body() createOperatorDto: CreateOperatorDto) {
+    return this.operatorsService.create(createOperatorDto);
+  }
+
+  @Put(':id')
+  update(
+    @Param('id') id: number,
+    @Body() updateData: Partial<User>,
+  ): Promise<User> {
+    return this.operatorsService.update(id, updateData);
+  }
+
+  @Delete(':id')
+  delete(@Param('id') id: number): Promise<void> {
+    return this.operatorsService.delete(id);
+  }
+}

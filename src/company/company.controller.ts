@@ -6,6 +6,7 @@ import {
   Delete,
   Param,
   Body,
+  ParseIntPipe,
 } from '@nestjs/common';
 import { CompanyService } from './company.service';
 import { Company } from './company.entity';
@@ -20,7 +21,7 @@ export class CompanyController {
   }
 
   @Get(':code')
-  findOne(@Param('code') code: string): Promise<Company> {
+  findOne(@Param('code', ParseIntPipe) code: number): Promise<Company> {
     return this.companyService.findOne(code);
   }
 
@@ -31,14 +32,14 @@ export class CompanyController {
 
   @Put(':code')
   update(
-    @Param('code') code: string,
+    @Param('code', ParseIntPipe) code: number,
     @Body() data: Partial<Company>,
   ): Promise<Company> {
     return this.companyService.update(code, data);
   }
 
   @Delete(':code')
-  delete(@Param('code') code: string): Promise<void> {
+  delete(@Param('code', ParseIntPipe) code: string): Promise<void> {
     return this.companyService.delete(code);
   }
 }
