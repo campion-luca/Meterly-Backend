@@ -9,10 +9,14 @@ import {
   Headers,
 } from '@nestjs/common';
 import { OperatorsContractsService } from './operators-contracts.service';
+import { OperatorsService } from '../operators/operators.service';
 
 @Controller('operators-contracts')
 export class OperatorsContractsController {
-  constructor(private readonly service: OperatorsContractsService) {}
+  constructor(
+    private readonly service: OperatorsContractsService,
+    private readonly OperatorsService: OperatorsService,
+  ) {}
 
   @Get()
   findAll(@Headers('x-tenant') myHeader: string) {
@@ -26,8 +30,19 @@ export class OperatorsContractsController {
   }
 
   @Get('by-contract/:contractId')
-  findByContract(@Param('contractId') contractId: string) {
-    return this.service.findByContract(contractId);
+  async findByContract(@Param('contractId') contractId: string) {
+    // 1. Prendo la lista degli operatori associati al contratto
+    const operatorsContracts = await this.service.findByContract(contractId);
+
+    // 2. Estraggo gli operatorId unici (opzionale, per evitare duplicati)
+    const operatorIds = [
+      ...new Set(operatorsContracts.map((item) => item.operatorId)),
+    ];
+
+    // 3. Chiamo findOne per ogni operatorId, eseguendoli in parallelo con Promise.all
+    return await Promise.all(
+      operatorIds.map((id) => this.OperatorsService.findOne(id)),
+    );
   }
 
   @Post()
