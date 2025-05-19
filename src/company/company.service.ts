@@ -11,7 +11,7 @@ export class CompanyService {
   ) {}
 
   async findAll(): Promise<Company[]> {
-    return this.companyRepository.find({ relations: ['entities'] });
+    return this.companyRepository.find({ relations: ['authorities'] });
   }
 
   async findOne(code: number): Promise<Company> {
