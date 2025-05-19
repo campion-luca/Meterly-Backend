@@ -30,8 +30,10 @@ export class UserService {
     });
   }
 
-  async findAll(): Promise<User[]> {
-    return this.usersRepository.find({ relations: ['role'] });
+  async findAll(options?: { relations?: string[] }): Promise<User[]> {
+    return this.usersRepository.find({
+      relations: options?.relations ?? [],
+    });
   }
 
   async findOne(id: number): Promise<User> {

@@ -17,7 +17,9 @@ export class UserController {
 
   @Get()
   findAll(): Promise<User[]> {
-    return this.operatorsService.findAll();
+    return this.operatorsService.findAll({
+      relations: ['masterData'],
+    });
   }
 
   @Get(':id')
