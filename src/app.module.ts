@@ -29,6 +29,8 @@ import { UserProcurement } from './user-procurement/user-procurement.entity';
 import { UserMasterData } from './user-master-data/user-master-data.entity';
 import { UserAccessLog } from './user-access-log/user-access-log.entity';
 import { EmploymentContract } from './employment-contract/employment-contract.entity';
+import { EmploymentContractModule } from './employment-contract/employment-contract.module';
+import { UserMasterDataModule } from './user-master-data/user-master-data.module';
 
 @Module({
   imports: [
@@ -49,6 +51,8 @@ import { EmploymentContract } from './employment-contract/employment-contract.en
         WorkModule,
         UtenzeModule,
         VisitModule,
+        UserMasterDataModule,
+        EmploymentContractModule,
         StatesModule,
         UserProcurementModule,
       ],

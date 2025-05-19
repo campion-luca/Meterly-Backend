@@ -10,8 +10,15 @@ export class WorkService {
     private workRepository: Repository<Work>,
   ) {}
 
-  async findAll(): Promise<Work[]> {
-    return this.workRepository.find({ relations: ['procurement', 'loads'] });
+  async findAll(procurementId: number): Promise<Work[]> {
+    return this.workRepository.find({
+      where: {
+        procurement: {
+          procurement_id: procurementId,
+        },
+      },
+      relations: ['procurement', 'loads'],
+    });
   }
 
   async findOne(id: number): Promise<Work> {

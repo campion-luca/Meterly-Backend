@@ -6,6 +6,7 @@ import {
   Delete,
   Param,
   Body,
+  Headers,
 } from '@nestjs/common';
 import { WorkService } from './work.service';
 import { Work } from './work.entity';
@@ -15,8 +16,8 @@ export class WorkController {
   constructor(private readonly workService: WorkService) {}
 
   @Get()
-  findAll(): Promise<Work[]> {
-    return this.workService.findAll();
+  findAll(@Headers('x-tenant-id') procurementID: string): Promise<Work[]> {
+    return this.workService.findAll(Number(procurementID));
   }
 
   @Get(':id')

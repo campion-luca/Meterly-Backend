@@ -1,32 +1,15 @@
-import { IsOptional, IsString, IsEmail } from 'class-validator';
-
 export class UpdateOperatorDto {
-  @IsOptional()
-  @IsString()
-  first_name?: string;
-
-  @IsOptional()
-  @IsString()
-  last_name?: string;
-
-  @IsOptional()
-  @IsString()
   username?: string;
-
-  @IsOptional()
-  @IsString()
   password?: string;
-
-  @IsOptional()
-  @IsEmail()
+  is_active?: boolean;
+  role_id?: number;
+  first_name?: string;
+  last_name?: string;
   email?: string;
-
-  @IsOptional()
-  @IsString()
   phone?: string;
-
-  @IsOptional()
-  role?: {
-    role_id: string;
-  };
+  country?: string;
+  province?: string;
+  city?: string;
+  address?: string;
+  street_number?: string;
 }

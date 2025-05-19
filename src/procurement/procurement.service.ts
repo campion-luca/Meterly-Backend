@@ -11,13 +11,15 @@ export class ContractService {
   ) {}
 
   async findAll(): Promise<Procurement[]> {
-    return this.contractRepository.find({ relations: ['entity', 'works'] });
+    return this.contractRepository.find({
+      relations: ['contractingAuthority', 'works'],
+    });
   }
 
   async findOne(id: number): Promise<Procurement> {
     const contract = await this.contractRepository.findOne({
       where: { procurement_id: id },
-      relations: ['entity', 'works'],
+      relations: ['contractingAuthority', 'works'],
     });
     if (!contract)
       throw new NotFoundException(`Contract with ID ${id} not found`);

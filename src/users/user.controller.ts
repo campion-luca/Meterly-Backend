@@ -28,7 +28,7 @@ export class UserController {
   }
 
   @Post()
-  create(@Body() createOperatorDto: CreateOperatorDto) {
+  async create(@Body() createOperatorDto: CreateOperatorDto) {
     return this.operatorsService.create(createOperatorDto);
   }
 

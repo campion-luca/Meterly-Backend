@@ -1,23 +1,14 @@
-import { IsNotEmpty, IsString } from 'class-validator';
-
 export class CreateOperatorDto {
-  @IsNotEmpty()
-  @IsString()
-  first_name: string;
-
-  @IsNotEmpty()
-  @IsString()
-  last_name: string;
-
-  @IsNotEmpty()
-  @IsString()
   username: string;
-
-  @IsNotEmpty()
-  @IsString()
   password: string;
-
-  @IsNotEmpty()
-  @IsString()
   role_id: number;
+  first_name: string;
+  last_name: string;
+  email: string;
+  phone: string;
+  country: string;
+  province: string;
+  city: string;
+  address: string;
+  street_number: string;
 }
