@@ -6,7 +6,6 @@ import {
   Query,
   Param,
   Body,
-  Headers,
 } from '@nestjs/common';
 import { UserProcurementService } from './user-procurement.service';
 import { UserService } from '../users/user.service';
@@ -19,8 +18,7 @@ export class UserProcurementController {
   ) {}
 
   @Get()
-  findAll(@Headers('x-tenant') myHeader: string) {
-    console.log(myHeader);
+  findAll() {
     return this.service.findAll();
   }
 
