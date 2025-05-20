@@ -10,7 +10,7 @@ import {
 import { UserProcurementService } from './user-procurement.service';
 import { UserService } from '../users/user.service';
 
-@Controller('operators-contracts')
+@Controller('operators-procurements')
 export class UserProcurementController {
   constructor(
     private readonly service: UserProcurementService,

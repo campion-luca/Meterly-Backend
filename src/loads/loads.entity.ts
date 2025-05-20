@@ -16,18 +16,18 @@ export class Load {
   @PrimaryGeneratedColumn()
   load_id: number;
 
-  @ManyToOne(() => Work, (work) => work.loads)
-  @JoinColumn({ name: 'work_id' })
-  work: Work;
-
   @Column({ type: 'date' })
   load_date: string;
 
-  @Column({ type: 'numeric', precision: 10, scale: 2 })
+  @Column({ type: 'numeric' })
   quantity: number;
 
   @Column({ default: true })
   is_active: boolean;
+
+  @ManyToOne(() => Work)
+  @JoinColumn({ name: 'work_name', referencedColumnName: 'work_name' })
+  work: Work;
 
   @OneToMany(() => LoadAssignment, (assignment) => assignment.load)
   assignments: LoadAssignment[];

@@ -17,13 +17,13 @@ export class WorkService {
           procurement_id: procurementId,
         },
       },
-      relations: ['procurement', 'loads'],
+      relations: ['procurement'],
     });
   }
 
-  async findOne(id: number): Promise<Work> {
+  async findOne(id: string): Promise<Work> {
     const work = await this.workRepository.findOne({
-      where: { work_id: id },
+      where: { work_name: id },
       relations: ['procurement', 'loads'],
     });
     if (!work) throw new NotFoundException(`Work with ID ${id} not found`);
@@ -35,7 +35,7 @@ export class WorkService {
     return this.workRepository.save(work);
   }
 
-  async update(id: number, data: Partial<Work>): Promise<Work> {
+  async update(id: string, data: Partial<Work>): Promise<Work> {
     const work = await this.findOne(id);
     Object.assign(work, data);
     return this.workRepository.save(work);

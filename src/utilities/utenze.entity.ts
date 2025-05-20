@@ -19,7 +19,7 @@ export class Utility {
   @Column({ length: 10 })
   authority_id: string;
 
-  @ManyToOne(() => Work, (work) => work.utilities)
+  @ManyToOne(() => Work)
   @JoinColumn({ name: 'work_id' })
   work: Work;
 

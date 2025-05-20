@@ -17,7 +17,6 @@ export class CompanyService {
   async findOne(code: number): Promise<Company> {
     const company = await this.companyRepository.findOne({
       where: { company_id: code },
-      relations: ['entities'],
     });
     if (!company)
       throw new NotFoundException(`Company with code ${code} not found`);

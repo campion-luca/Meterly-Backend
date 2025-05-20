@@ -1,21 +1,9 @@
-import {
-  Entity,
-  PrimaryGeneratedColumn,
-  Column,
-  ManyToOne,
-  JoinColumn,
-  OneToMany,
-} from 'typeorm';
+import { Entity, PrimaryColumn, Column, ManyToOne, JoinColumn } from 'typeorm';
 import { Procurement } from '../procurement/procurement.entity';
-import { Load } from '../loads/loads.entity';
-import { Utility } from '../utilities/utenze.entity';
 
 @Entity({ schema: 'operations', name: 'works' })
 export class Work {
-  @PrimaryGeneratedColumn()
-  work_id: number;
-
-  @Column({ length: 255 })
+  @PrimaryColumn({ length: 30 })
   work_name: string;
 
   @ManyToOne(() => Procurement, (procurement) => procurement.works)
@@ -28,9 +16,9 @@ export class Work {
   @Column({ type: 'date', nullable: true })
   end_date: string;
 
-  @OneToMany(() => Load, (load) => load.work)
-  loads: Load[];
+  @Column({ length: 30 })
+  frequency: string;
 
-  @OneToMany(() => Utility, (utility) => utility.work)
-  utilities: Utility[];
+  @Column({ default: true })
+  is_active: boolean;
 }

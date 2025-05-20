@@ -10,7 +10,7 @@ export class LoadService {
     private loadRepository: Repository<Load>,
   ) {}
 
-  async findAll(): Promise<Load[]> {
+  async findAll(procurementId: number): Promise<Load[]> {
     return this.loadRepository.find({ relations: ['work', 'assignments'] });
   }
 
@@ -21,6 +21,21 @@ export class LoadService {
     });
     if (!load) throw new NotFoundException(`Load with ID ${id} not found`);
     return load;
+  }
+
+  async findByWorkAndProcurement(
+    workId: string,
+    procurementId: number,
+  ): Promise<Load[]> {
+    return this.loadRepository
+      .createQueryBuilder('load')
+      .leftJoin('load.work', 'work')
+      .leftJoin('work.procurement', 'procurement')
+      .where('work.work_name = :workId', { workId })
+      .andWhere('procurement.procurement_id = :procurementId', {
+        procurementId,
+      })
+      .getMany();
   }
 
   async create(data: Partial<Load>): Promise<Load> {

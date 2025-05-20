@@ -21,7 +21,7 @@ export class WorkController {
   }
 
   @Get(':id')
-  findOne(@Param('id') id: number): Promise<Work> {
+  findOne(@Param('id') id: string): Promise<Work> {
     return this.workService.findOne(id);
   }
 
@@ -31,7 +31,7 @@ export class WorkController {
   }
 
   @Put(':id')
-  update(@Param('id') id: number, @Body() data: Partial<Work>): Promise<Work> {
+  update(@Param('id') id: string, @Body() data: Partial<Work>): Promise<Work> {
     return this.workService.update(id, data);
   }
 

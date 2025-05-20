@@ -6,16 +6,21 @@ import {
   Delete,
   Param,
   Body,
+  Headers,
+  Query,
 } from '@nestjs/common';
 import { UtenzeService } from './utenze.service';
+import { Utility } from './utenze.entity';
 
 @Controller('utenze')
 export class UtenzeController {
   constructor(private readonly utenzeService: UtenzeService) {}
-
   @Get()
-  findAll() {
-    return this.utenzeService.findAll();
+  findAll(
+    @Headers('x-tenant-id') procurementId: string,
+    @Query('work_name') workId: string,
+  ): Promise<Utility[]> {
+    return this.utenzeService.findAll(workId, Number(procurementId));
   }
 
   @Get(':id')

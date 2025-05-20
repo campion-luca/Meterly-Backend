@@ -10,10 +10,16 @@ export class UtenzeService {
     private readonly utenzeRepository: Repository<Utility>,
   ) {}
 
-  async findAll() {
-    return this.utenzeRepository.find({
-      relations: ['load', 'work', 'status'],
-    });
+  async findAll(workId: string, procurementId: number): Promise<Utility[]> {
+    return this.utenzeRepository
+      .createQueryBuilder('utenze')
+      .leftJoin('utenze.work', 'work')
+      .leftJoin('work.procurement', 'procurement')
+      .where('work.work_name = :workId', { workId })
+      .andWhere('procurement.procurement_id = :procurementId', {
+        procurementId,
+      })
+      .getMany();
   }
 
   async findOne(id: number) {

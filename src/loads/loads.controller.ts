@@ -6,6 +6,8 @@ import {
   Delete,
   Param,
   Body,
+  Headers,
+  Query,
 } from '@nestjs/common';
 import { LoadService } from './loads.service';
 import { Load } from './loads.entity';
@@ -15,8 +17,14 @@ export class LoadController {
   constructor(private readonly loadService: LoadService) {}
 
   @Get()
-  findAll(): Promise<Load[]> {
-    return this.loadService.findAll();
+  findByWorkAndProcurement(
+    @Headers('x-tenant-id') procurementId: string,
+    @Query('work_name') workId: string,
+  ): Promise<Load[]> {
+    return this.loadService.findByWorkAndProcurement(
+      workId,
+      Number(procurementId),
+    );
   }
 
   @Get(':id')
