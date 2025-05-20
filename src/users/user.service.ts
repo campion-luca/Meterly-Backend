@@ -9,6 +9,7 @@ import { Repository } from 'typeorm';
 import { User } from './user.entity';
 import { CreateOperatorDto } from './dto/create-operator.dto';
 import { Role } from '../roles/roles.entity';
+//import { UpdateOperatorDto } from './dto/update-operator.dto';
 
 @Injectable()
 export class UserService {
@@ -52,45 +53,22 @@ export class UserService {
 
     return operator;
   }
-
-  async create(operatorData: CreateOperatorDto): Promise<User> {
-    // Check esistenza username
-    const existingUsername = await this.usersRepository.findOne({
-      where: { username: operatorData.username },
-    });
-    if (existingUsername) {
-      throw new ConflictException(
-        `Username '${operatorData.username}' already exists`,
-      );
-    }
-
-    // Recupera oggetto Role completo dal role_id
-    const role = await this.rolesRepository.findOne({
-      where: { role_id: operatorData.role_id },
-    });
-    if (!role) {
-      throw new NotFoundException(
-        `Role with ID '${operatorData.role_id}' not found`,
-      );
-    }
-
-    // Creazione operatore con oggetto Role completo
-    const operator = this.usersRepository.create({
-      username: operatorData.username,
-      password: operatorData.password,
-      role: role, // Qui passiamo oggetto completo Role
-    });
-
-    return this.usersRepository.save(operator);
-  }
-
-  async update(id: number, updateData: Partial<User>): Promise<User> {
+  /*
+  async update(id: number, updateData: UpdateOperatorDto): Promise<User> {
     if (!id) {
       throw new BadRequestException('Operator ID is required');
     }
 
-    const operator = await this.findOne(id);
+    const operator = await this.usersRepository.findOne({
+      where: { user_id: id },
+      relations: ['masterData', 'role'],
+    });
 
+    if (!operator) {
+      throw new NotFoundException(`User with ID ${id} not found`);
+    }
+
+    // Verifica duplicazione username
     if (updateData.username) {
       const usernameExists = await this.usersRepository.findOne({
         where: { username: updateData.username },
@@ -103,8 +81,91 @@ export class UserService {
       }
     }
 
-    Object.assign(operator, updateData);
+    // Se c'è un role_id, aggiorna il ruolo
+    if (updateData.role_id) {
+      const role = await this.rolesRepository.findOne({
+        where: { role_id: updateData.role_id },
+      });
+      if (!role) {
+        throw new NotFoundException(
+          `Role with ID '${updateData.role_id}' not found`,
+        );
+      }
+      operator.role = role;
+    }
+
+    // Aggiorna i campi utente
+    operator.username = updateData.username ?? operator.username;
+    operator.password = updateData.password ?? operator.password;
+    operator.is_active = updateData.is_active ?? operator.is_active;
+
+    // Aggiorna i dati anagrafici
+    if (!operator.masterData) {
+      // se non esiste la anagrafica, la crea
+      operator.masterData = this.userMasterDataRepository.create({
+        user: operator,
+      });
+    }
+
+    Object.assign(operator.masterData, {
+      first_name: updateData.first_name ?? operator.masterData.first_name,
+      last_name: updateData.last_name ?? operator.masterData.last_name,
+      email: updateData.email ?? operator.masterData.email,
+      phone: updateData.phone ?? operator.masterData.phone,
+      country: updateData.country ?? operator.masterData.country,
+      province: updateData.province ?? operator.masterData.province,
+      city: updateData.city ?? operator.masterData.city,
+      address: updateData.address ?? operator.masterData.address,
+      street_number: updateData.street_number ?? operator.masterData.street_number,
+    });
+
     return this.usersRepository.save(operator);
+  }
+
+  /*
+ */
+
+  async create(operatorData: CreateOperatorDto): Promise<User> {
+    // Check esistenza username
+    const existingUsername = await this.usersRepository.findOne({
+      where: { username: operatorData.username },
+    });
+    if (existingUsername) {
+      throw new ConflictException(
+        `Username '${operatorData.username}' already exists`,
+      );
+    }
+
+    // Recupera oggetto Role
+    const role = await this.rolesRepository.findOne({
+      where: { role_id: operatorData.role_id },
+    });
+    if (!role) {
+      throw new NotFoundException(
+        `Role with ID '${operatorData.role_id}' not found`,
+      );
+    }
+
+    // Crea l'utente con masterData incluso
+    const user = this.usersRepository.create({
+      username: operatorData.username,
+      password: operatorData.password,
+      role,
+      is_active: true,
+      masterData: {
+        first_name: operatorData.first_name,
+        last_name: operatorData.last_name,
+        email: operatorData.email,
+        phone: operatorData.phone,
+        country: operatorData.country,
+        province: operatorData.province,
+        city: operatorData.city,
+        address: operatorData.address,
+        street_number: operatorData.street_number,
+      },
+    });
+
+    return this.usersRepository.save(user); // salva User + UserMasterData
   }
 
   async delete(id: number): Promise<void> {
