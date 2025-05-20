@@ -50,12 +50,8 @@ export class UserService {
 
     return users.map((user) => ({
       user_id: user.user_id,
-      masterData: user.masterData
-        ? {
-            first_name: user.masterData.first_name,
-            last_name: user.masterData.last_name,
-          }
-        : undefined,
+      first_name: user.masterData.first_name,
+      last_name: user.masterData.last_name,
     }));
   }
 
