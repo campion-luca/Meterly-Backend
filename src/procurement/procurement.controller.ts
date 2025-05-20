@@ -9,7 +9,7 @@ import {
 } from '@nestjs/common';
 import { ContractService } from './procurement.service';
 import { Procurement } from './procurement.entity';
-@Controller('contracts')
+@Controller('procurements')
 export class ContractController {
   constructor(private readonly contractService: ContractService) {}
 

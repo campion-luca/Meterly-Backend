@@ -10,6 +10,7 @@ import {
 import { UserService } from './user.service';
 import { User } from './user.entity';
 import { CreateOperatorDto } from './dto/create-operator.dto';
+import { UserResponseDto } from './dto/response-operator.dto';
 
 @Controller('operators')
 export class UserController {
@@ -19,6 +20,13 @@ export class UserController {
   findAll(): Promise<User[]> {
     return this.operatorsService.findAll({
       relations: ['masterData', 'role'],
+    });
+  }
+
+  @Get('/only-user')
+  findOnlyUser(): Promise<UserResponseDto[]> {
+    return this.operatorsService.findOnlyUser({
+      relations: ['masterData'],
     });
   }
 

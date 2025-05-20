@@ -11,6 +11,7 @@ import { CreateOperatorDto } from './dto/create-operator.dto';
 import { Role } from '../roles/roles.entity';
 import { UpdateOperatorDto } from './dto/update-operator.dto';
 import { UserMasterData } from '../user-master-data/user-master-data.entity';
+import { UserResponseDto } from './dto/response-operator.dto';
 
 @Injectable()
 export class UserService {
@@ -38,6 +39,24 @@ export class UserService {
     return this.usersRepository.find({
       relations: options?.relations ?? [],
     });
+  }
+
+  async findOnlyUser(options?: {
+    relations?: string[];
+  }): Promise<UserResponseDto[]> {
+    const users = await this.usersRepository.find({
+      relations: options?.relations ?? [],
+    });
+
+    return users.map((user) => ({
+      user_id: user.user_id,
+      masterData: user.masterData
+        ? {
+            first_name: user.masterData.first_name,
+            last_name: user.masterData.last_name,
+          }
+        : undefined,
+    }));
   }
 
   async findOne(id: number): Promise<User> {
