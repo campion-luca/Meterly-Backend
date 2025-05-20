@@ -47,7 +47,7 @@ export class UserService {
 
     const operator = await this.usersRepository.findOne({
       where: { user_id: id },
-      relations: ['role'],
+      relations: ['role', 'masterData'],
     });
 
     if (!operator) {

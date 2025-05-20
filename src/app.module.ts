@@ -50,6 +50,7 @@ import { UserMasterDataModule } from './user-master-data/user-master-data.module
         RolesModule,
         WorkModule,
         UtenzeModule,
+        LoadAssignmentModule,
         VisitModule,
         UserMasterDataModule,
         EmploymentContractModule,
