@@ -9,7 +9,8 @@ import { Repository } from 'typeorm';
 import { User } from './user.entity';
 import { CreateOperatorDto } from './dto/create-operator.dto';
 import { Role } from '../roles/roles.entity';
-//import { UpdateOperatorDto } from './dto/update-operator.dto';
+import { UpdateOperatorDto } from './dto/update-operator.dto';
+import { UserMasterData } from '../user-master-data/user-master-data.entity';
 
 @Injectable()
 export class UserService {
@@ -18,6 +19,8 @@ export class UserService {
     private usersRepository: Repository<User>,
     @InjectRepository(Role)
     private rolesRepository: Repository<Role>,
+    @InjectRepository(UserMasterData)
+    private userMasterDataRepository: Repository<UserMasterData>,
   ) {}
 
   async findByUsernameWithRole(username: string): Promise<User | null> {
@@ -53,7 +56,7 @@ export class UserService {
 
     return operator;
   }
-  /*
+
   async update(id: number, updateData: UpdateOperatorDto): Promise<User> {
     if (!id) {
       throw new BadRequestException('Operator ID is required');
@@ -116,14 +119,12 @@ export class UserService {
       province: updateData.province ?? operator.masterData.province,
       city: updateData.city ?? operator.masterData.city,
       address: updateData.address ?? operator.masterData.address,
-      street_number: updateData.street_number ?? operator.masterData.street_number,
+      street_number:
+        updateData.street_number ?? operator.masterData.street_number,
     });
 
     return this.usersRepository.save(operator);
   }
-
-  /*
- */
 
   async create(operatorData: CreateOperatorDto): Promise<User> {
     // Check esistenza username
@@ -150,6 +151,7 @@ export class UserService {
     const user = this.usersRepository.create({
       username: operatorData.username,
       password: operatorData.password,
+      user_number: operatorData.user_number,
       role,
       is_active: true,
       masterData: {

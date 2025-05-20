@@ -2,10 +2,10 @@ import {
   Controller,
   Get,
   Post,
-  Put,
   Delete,
   Param,
   Body,
+  Put,
 } from '@nestjs/common';
 import { UserService } from './user.service';
 import { User } from './user.entity';

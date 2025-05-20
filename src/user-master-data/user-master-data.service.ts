@@ -1,8 +1,4 @@
-import {
-  Injectable,
-  NotFoundException,
-  BadRequestException,
-} from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { UserMasterData } from './user-master-data.entity';
@@ -36,14 +32,7 @@ export class UserMasterDataService {
   }
 
   async create(data: CreateUserMasterDataDto): Promise<UserMasterData> {
-    const user = await this.userRepository.findOne({
-      where: { user_id: data.user_id },
-    });
-    if (!user) {
-      throw new BadRequestException(`User ${data.user_id} not found`);
-    }
-
-    const md = this.mdRepository.create({ ...data, user });
+    const md = this.mdRepository.create({ ...data });
     return this.mdRepository.save(md);
   }
 
