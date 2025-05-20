@@ -175,11 +175,20 @@ export class UserService {
       throw new BadRequestException('Operator ID is required');
     }
 
-    const result = await this.usersRepository.delete(id);
+    const user = await this.usersRepository.findOne({
+      where: { user_id: id },
+      relations: ['masterData'],
+    });
 
-    if (result.affected === 0) {
-      throw new NotFoundException(`Operator with ID ${id} not found`);
+    if (!user) {
+      throw new NotFoundException(`User with ID ${id} not found`);
     }
+
+    if (user.masterData) {
+      await this.userMasterDataRepository.delete({ user_id: id });
+    }
+
+    await this.usersRepository.delete(id);
   }
 
   async findByUsername(username: string): Promise<User | null> {
