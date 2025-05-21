@@ -9,6 +9,7 @@ import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { ContractingAuthority } from './contracting-authority.entity';
 import { UpdateContractingAuthorityDto } from './dto/update-contracting-authority.dto';
+import { CreateContractingAuthorityDto } from './dto/create-contracting-authority.dto';
 
 @Injectable()
 export class ContractingAuthorityService {
@@ -40,19 +41,21 @@ export class ContractingAuthorityService {
   }
 
   async create(
-    data: Partial<ContractingAuthority>,
+    data: CreateContractingAuthorityDto,
   ): Promise<ContractingAuthority> {
+    const authority = this.contractingAuthorityRepository.create({
+      contracting_authority_name: data.contracting_authority_name,
+      email: data.email,
+      phone: data.phone,
+      company: { company_id: data.company_id },
+    });
+
     try {
-      const contractingAuthority =
-        this.contractingAuthorityRepository.create(data);
-      return await this.contractingAuthorityRepository.save(
-        contractingAuthority,
-      );
+      return await this.contractingAuthorityRepository.save(authority);
     } catch (error) {
-      this.handleDatabaseError(error, 'creating');
+      return this.handleDatabaseError(error, 'creating');
     }
   }
-
   async update(
     id: number,
     data: Partial<UpdateContractingAuthorityDto>,

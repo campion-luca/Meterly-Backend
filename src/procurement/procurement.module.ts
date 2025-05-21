@@ -1,12 +1,13 @@
 import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { Procurement } from './procurement.entity';
-import { ContractService } from './procurement.service';
-import { ContractController } from './procurement.controller';
+import { ProcurementService } from './procurement.service';
+import { ProcurementController } from './procurement.controller';
+import { EntityConfigModule } from '../contracting-authority/contracting-authority.module';
 
 @Module({
-  imports: [TypeOrmModule.forFeature([Procurement])],
-  providers: [ContractService],
-  controllers: [ContractController],
+  imports: [TypeOrmModule.forFeature([Procurement]), EntityConfigModule],
+  providers: [ProcurementService],
+  controllers: [ProcurementController],
 })
 export class ContractModule {}

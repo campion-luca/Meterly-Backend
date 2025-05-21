@@ -11,6 +11,7 @@ import { ContractingAuthorityService } from './contracting-authority.service';
 import { ContractingAuthority } from './contracting-authority.entity';
 import { ResponseContractingAuthorityDto } from './dto/response-contracting-authority.dto';
 import { UpdateContractingAuthorityDto } from './dto/update-contracting-authority.dto';
+import { CreateContractingAuthorityDto } from './dto/create-contracting-authority.dto';
 @Controller('entities')
 export class EntityConfigController {
   constructor(
@@ -35,11 +36,10 @@ export class EntityConfigController {
 
   @Post()
   create(
-    @Body() data: Partial<ContractingAuthority>,
+    @Body() data: CreateContractingAuthorityDto,
   ): Promise<ContractingAuthority> {
     return this.entityConfigService.create(data);
   }
-
   @Put(':id')
   update(@Param('id') id: number, @Body() dto: UpdateContractingAuthorityDto) {
     return this.entityConfigService.update(id, dto);

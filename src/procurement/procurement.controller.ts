@@ -6,38 +6,44 @@ import {
   Delete,
   Param,
   Body,
+  ParseIntPipe,
 } from '@nestjs/common';
-import { ContractService } from './procurement.service';
-import { Procurement } from './procurement.entity';
+import { ProcurementService } from './procurement.service';
+import { CreateProcurementDto } from './dto/create-procurement.dto';
+import { UpdateProcurementDto } from './dto/update-procurement.dto';
+import { ResponseProcurementDto } from './dto/response-procurement.dto';
+
 @Controller('procurements')
-export class ContractController {
-  constructor(private readonly contractService: ContractService) {}
+export class ProcurementController {
+  constructor(private readonly procurementService: ProcurementService) {}
 
   @Get()
-  findAll() {
-    return this.contractService.findAll();
+  findAll(): Promise<ResponseProcurementDto[]> {
+    return this.procurementService.findAll();
   }
 
   @Get(':id')
-  findOne(@Param('id') id: number): Promise<Procurement> {
-    return this.contractService.findOne(id);
+  findOne(
+    @Param('id', ParseIntPipe) id: number,
+  ): Promise<ResponseProcurementDto> {
+    return this.procurementService.findOne(id);
   }
 
   @Post()
-  create(@Body() data: Partial<Procurement>): Promise<Procurement> {
-    return this.contractService.create(data);
+  create(@Body() dto: CreateProcurementDto) {
+    return this.procurementService.create(dto);
   }
 
   @Put(':id')
   update(
-    @Param('id') id: number,
-    @Body() data: Partial<Procurement>,
-  ): Promise<Procurement> {
-    return this.contractService.update(id, data);
+    @Param('id', ParseIntPipe) id: number,
+    @Body() dto: UpdateProcurementDto,
+  ) {
+    return this.procurementService.update(id, dto);
   }
 
   @Delete(':id')
-  delete(@Param('id') id: string): Promise<void> {
-    return this.contractService.delete(id);
+  delete(@Param('id', ParseIntPipe) id: number) {
+    return this.procurementService.delete(id);
   }
 }

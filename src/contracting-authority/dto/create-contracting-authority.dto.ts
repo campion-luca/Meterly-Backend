@@ -1,11 +1,11 @@
-import { IsString, IsOptional, IsEmail } from 'class-validator';
+import { IsString, IsOptional, IsEmail, IsNumber } from 'class-validator';
 
 export class CreateContractingAuthorityDto {
   @IsString()
   contracting_authority_name: string;
 
-  @IsString()
-  company_name: string;
+  @IsNumber()
+  company_id: number;
 
   @IsOptional()
   @IsEmail()
@@ -15,3 +15,4 @@ export class CreateContractingAuthorityDto {
   @IsString()
   phone?: string;
 }
+
