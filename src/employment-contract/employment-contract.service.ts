@@ -2,6 +2,8 @@ import {
   Injectable,
   NotFoundException,
   BadRequestException,
+  ConflictException,
+  InternalServerErrorException,
 } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
@@ -32,7 +34,9 @@ export class EmploymentContractService {
     });
 
     if (!contract) {
-      throw new NotFoundException(`Contract ID ${id} not found`);
+      throw new NotFoundException(
+        `Employment Contract with ID ${id} not found`,
+      );
     }
 
     return contract;
@@ -44,7 +48,7 @@ export class EmploymentContractService {
     });
 
     if (!user) {
-      throw new BadRequestException(`User ID ${dto.user_id} not found`);
+      throw new BadRequestException(`User with ID ${dto.user_id} not found`);
     }
 
     const contract = this.contractRepo.create({
@@ -52,7 +56,11 @@ export class EmploymentContractService {
       user,
     });
 
-    return this.contractRepo.save(contract);
+    try {
+      return await this.contractRepo.save(contract);
+    } catch (error) {
+      this.handleDatabaseError(error, 'creating');
+    }
   }
 
   async update(
@@ -61,13 +69,55 @@ export class EmploymentContractService {
   ): Promise<EmploymentContract> {
     const contract = await this.findOne(id);
     Object.assign(contract, dto);
-    return this.contractRepo.save(contract);
+
+    try {
+      return await this.contractRepo.save(contract);
+    } catch (error) {
+      this.handleDatabaseError(error, 'updating');
+    }
   }
 
   async delete(id: number): Promise<void> {
-    const result = await this.contractRepo.delete(id);
-    if (result.affected === 0) {
-      throw new NotFoundException(`Contract ID ${id} not found`);
+    try {
+      const result = await this.contractRepo.delete(id);
+
+      if (result.affected === 0) {
+        throw new NotFoundException(
+          `Employment Contract with ID ${id} not found`,
+        );
+      }
+    } catch (error) {
+      return this.handleDatabaseError(error, 'deleting');
     }
+  }
+  private handleDatabaseError(error: unknown, action: string): never {
+    if (this.isDatabaseError(error)) {
+      const code = error.code;
+
+      if (code === '23503') {
+        throw new ConflictException(
+          `Cannot complete operation: record is still referenced.`,
+        );
+      }
+
+      if (code === '23502' || code === '22P02') {
+        throw new BadRequestException(
+          `Invalid data provided while ${action} an employment contract.`,
+        );
+      }
+    }
+
+    throw new InternalServerErrorException(
+      `Unexpected error while ${action} an employment contract.`,
+    );
+  }
+
+  private isDatabaseError(error: unknown): error is { code: string } {
+    return (
+      typeof error === 'object' &&
+      error !== null &&
+      'code' in error &&
+      typeof (error as Record<string, unknown>).code === 'string'
+    );
   }
 }

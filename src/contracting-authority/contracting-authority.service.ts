@@ -1,7 +1,14 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import {
+  Injectable,
+  NotFoundException,
+  BadRequestException,
+  ConflictException,
+  InternalServerErrorException,
+} from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { ContractingAuthority } from './contracting-authority.entity';
+import { UpdateContractingAuthorityDto } from './dto/update-contracting-authority.dto';
 
 @Injectable()
 export class ContractingAuthorityService {
@@ -22,35 +29,74 @@ export class ContractingAuthorityService {
         where: { contracting_authority_id: id },
         relations: ['company', 'procurements'],
       });
-    if (!contractingAuthority)
+
+    if (!contractingAuthority) {
       throw new NotFoundException(
         `Contracting Authority with ID ${id} not found`,
       );
+    }
+
     return contractingAuthority;
   }
 
   async create(
     data: Partial<ContractingAuthority>,
   ): Promise<ContractingAuthority> {
-    const contractingAuthority =
-      this.contractingAuthorityRepository.create(data);
-    return this.contractingAuthorityRepository.save(contractingAuthority);
+    try {
+      const contractingAuthority =
+        this.contractingAuthorityRepository.create(data);
+      return await this.contractingAuthorityRepository.save(
+        contractingAuthority,
+      );
+    } catch (error) {
+      this.handleDatabaseError(error, 'creating');
+    }
   }
 
   async update(
     id: number,
-    data: Partial<ContractingAuthority>,
+    data: Partial<UpdateContractingAuthorityDto>,
   ): Promise<ContractingAuthority> {
-    const contractingAuthority = await this.findOne(id);
-    Object.assign(contractingAuthority, data);
-    return this.contractingAuthorityRepository.save(contractingAuthority);
+    const authority = await this.findOne(id);
+    Object.assign(authority, data);
+
+    try {
+      return await this.contractingAuthorityRepository.save(authority);
+    } catch (error) {
+      this.handleDatabaseError(error, 'updating');
+    }
   }
 
   async delete(id: number): Promise<void> {
-    const result = await this.contractingAuthorityRepository.delete(id);
-    if (result.affected === 0)
-      throw new NotFoundException(
-        `Contracting Authority with ID ${id} not found`,
+    try {
+      const result = await this.contractingAuthorityRepository.delete(id);
+
+      if (result.affected === 0) {
+        throw new NotFoundException(
+          `Contracting Authority with ID ${id} not found`,
+        );
+      }
+    } catch (error) {
+      return this.handleDatabaseError(error, 'deleting');
+    }
+  }
+  private handleDatabaseError(error: any, operation: string): never {
+    // eslint-disable-next-line @typescript-eslint/no-unsafe-member-access
+    if (error.code === '23503') {
+      throw new ConflictException(
+        `Cannot complete operation: the record is in use (foreign key constraint).`,
       );
+    }
+
+    // eslint-disable-next-line @typescript-eslint/no-unsafe-member-access
+    if (error.code === '23502' || error.code === '22P02') {
+      throw new BadRequestException(
+        `Invalid data provided while ${operation} a contracting authority.`,
+      );
+    }
+
+    throw new InternalServerErrorException(
+      `Unexpected error occurred while ${operation} a contracting authority.`,
+    );
   }
 }

@@ -48,10 +48,7 @@ export class EmploymentContractController {
   }
 
   @Put(':id')
-  update(
-    @Param('id') id: number,
-    @Body() dto: UpdateEmploymentContractDto,
-  ) {
+  update(@Param('id') id: number, @Body() dto: UpdateEmploymentContractDto) {
     return this.contractService.update(id, dto);
   }
 

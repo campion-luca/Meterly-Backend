@@ -9,7 +9,8 @@ import {
 } from '@nestjs/common';
 import { ContractingAuthorityService } from './contracting-authority.service';
 import { ContractingAuthority } from './contracting-authority.entity';
-
+import { ResponseContractingAuthorityDto } from './dto/response-contracting-authority.dto';
+import { UpdateContractingAuthorityDto } from './dto/update-contracting-authority.dto';
 @Controller('entities')
 export class EntityConfigController {
   constructor(
@@ -17,8 +18,14 @@ export class EntityConfigController {
   ) {}
 
   @Get()
-  findAll(): Promise<ContractingAuthority[]> {
-    return this.entityConfigService.findAll();
+  async findAll(): Promise<ResponseContractingAuthorityDto[]> {
+    const authorities = await this.entityConfigService.findAll();
+    return authorities.map((authority) => ({
+      contracting_authority_name: authority.contracting_authority_name,
+      email: authority.email,
+      phone: authority.phone,
+      company_name: authority.company.company_name,
+    }));
   }
 
   @Get(':id')
@@ -34,11 +41,8 @@ export class EntityConfigController {
   }
 
   @Put(':id')
-  update(
-    @Param('id') id: number,
-    @Body() data: Partial<ContractingAuthority>,
-  ): Promise<ContractingAuthority> {
-    return this.entityConfigService.update(id, data);
+  update(@Param('id') id: number, @Body() dto: UpdateContractingAuthorityDto) {
+    return this.entityConfigService.update(id, dto);
   }
 
   @Delete(':id')
