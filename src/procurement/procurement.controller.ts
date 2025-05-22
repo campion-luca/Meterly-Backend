@@ -17,16 +17,11 @@ import { ResponseProcurementDto } from './dto/response-procurement.dto';
 export class ProcurementController {
   constructor(private readonly procurementService: ProcurementService) {}
 
-  @Get()
-  findAll(): Promise<ResponseProcurementDto[]> {
-    return this.procurementService.findAll();
-  }
-
   @Get(':id')
-  findOne(
+  findAll(
     @Param('id', ParseIntPipe) id: number,
-  ): Promise<ResponseProcurementDto> {
-    return this.procurementService.findOne(id);
+  ): Promise<ResponseProcurementDto[]> {
+    return this.procurementService.findAll(id);
   }
 
   @Post()

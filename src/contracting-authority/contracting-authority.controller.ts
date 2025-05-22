@@ -22,6 +22,7 @@ export class EntityConfigController {
   async findAll(): Promise<ResponseContractingAuthorityDto[]> {
     const authorities = await this.entityConfigService.findAll();
     return authorities.map((authority) => ({
+      contracting_authority_id: authority.contracting_authority_id,
       contracting_authority_name: authority.contracting_authority_name,
       email: authority.email,
       phone: authority.phone,

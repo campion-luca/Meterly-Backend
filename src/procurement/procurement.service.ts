@@ -23,8 +23,9 @@ export class ProcurementService {
     private authorityRepo: Repository<ContractingAuthority>,
   ) {}
 
-  async findAll(): Promise<ResponseProcurementDto[]> {
+  async findAll(id: number): Promise<ResponseProcurementDto[]> {
     const procurements = await this.procurementRepo.find({
+      where: { contractingAuthority: { contracting_authority_id: id } },
       relations: ['contractingAuthority'],
     });
 

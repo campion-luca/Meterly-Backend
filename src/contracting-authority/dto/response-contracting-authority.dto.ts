@@ -1,6 +1,9 @@
-import { IsString, IsOptional, IsEmail } from 'class-validator';
+import { IsString, IsOptional, IsEmail, IsNumber } from 'class-validator';
 
 export class ResponseContractingAuthorityDto {
+  @IsNumber()
+  contracting_authority_id: number;
+
   @IsString()
   contracting_authority_name: string;
 
