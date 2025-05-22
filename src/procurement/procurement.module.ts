@@ -9,5 +9,6 @@ import { EntityConfigModule } from '../contracting-authority/contracting-authori
   imports: [TypeOrmModule.forFeature([Procurement]), EntityConfigModule],
   providers: [ProcurementService],
   controllers: [ProcurementController],
+  exports: [TypeOrmModule],
 })
 export class ContractModule {}

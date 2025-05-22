@@ -1,13 +1,21 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { UserProcurement } from './user-procurement.entity';
+import { User } from '../users/user.entity';
+import { Procurement } from '../procurement/procurement.entity';
 
 @Injectable()
 export class UserProcurementService {
   constructor(
     @InjectRepository(UserProcurement)
     private readonly userProcurementRepository: Repository<UserProcurement>,
+
+    @InjectRepository(User)
+    private readonly userRepository: Repository<User>,
+
+    @InjectRepository(Procurement)
+    private readonly procurementRepository: Repository<Procurement>,
   ) {}
 
   async findAll(): Promise<UserProcurement[]> {
@@ -20,10 +28,25 @@ export class UserProcurementService {
     userId: number,
     procurementId: number,
   ): Promise<UserProcurement> {
-    const newRelation = this.userProcurementRepository.create({
-      user: { user_id: userId },
-      procurement: { procurement_id: procurementId },
+    const user = await this.userRepository.findOneBy({ user_id: userId });
+    if (!user) {
+      throw new NotFoundException(`User with ID ${userId} not found`);
+    }
+
+    const procurement = await this.procurementRepository.findOneBy({
+      procurement_id: procurementId,
     });
+    if (!procurement) {
+      throw new NotFoundException(
+        `Procurement with ID ${procurementId} not found`,
+      );
+    }
+
+    const newRelation = this.userProcurementRepository.create({
+      user,
+      procurement,
+    });
+
     return this.userProcurementRepository.save(newRelation);
   }
 

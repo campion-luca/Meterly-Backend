@@ -15,4 +15,3 @@ export class CreateContractingAuthorityDto {
   @IsString()
   phone?: string;
 }
-

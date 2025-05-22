@@ -9,6 +9,8 @@ import {
 } from '@nestjs/common';
 import { UserProcurementService } from './user-procurement.service';
 import { UserService } from '../users/user.service';
+import { CreateUserProcurementDto } from './dto/create-user-procurement.dto';
+import { UserProcurement } from './user-procurement.entity';
 
 @Controller('operators-procurements')
 export class UserProcurementController {
@@ -44,8 +46,10 @@ export class UserProcurementController {
   }
 
   @Post()
-  create(@Body() body: { operatorId: number; contractId: number }) {
-    return this.service.create(body.operatorId, body.contractId);
+  async create(
+    @Body() dto: CreateUserProcurementDto,
+  ): Promise<UserProcurement> {
+    return this.service.create(dto.operatorId, dto.contractId);
   }
 
   @Delete()

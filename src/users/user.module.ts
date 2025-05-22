@@ -10,6 +10,6 @@ import { UserMasterData } from '../user-master-data/user-master-data.entity';
   imports: [TypeOrmModule.forFeature([User, Role, UserMasterData])],
   controllers: [UserController],
   providers: [UserService],
-  exports: [UserService],
+  exports: [UserService, TypeOrmModule],
 })
 export class UserModule {}
