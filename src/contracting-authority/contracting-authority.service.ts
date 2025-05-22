@@ -10,12 +10,16 @@ import { Repository } from 'typeorm';
 import { ContractingAuthority } from './contracting-authority.entity';
 import { UpdateContractingAuthorityDto } from './dto/update-contracting-authority.dto';
 import { CreateContractingAuthorityDto } from './dto/create-contracting-authority.dto';
+import { Company } from '../company/company.entity';
 
 @Injectable()
 export class ContractingAuthorityService {
   constructor(
     @InjectRepository(ContractingAuthority)
     private contractingAuthorityRepository: Repository<ContractingAuthority>,
+
+    @InjectRepository(Company)
+    private companyRepository: Repository<Company>,
   ) {}
 
   async findAll(): Promise<ContractingAuthority[]> {
@@ -61,6 +65,21 @@ export class ContractingAuthorityService {
     data: Partial<UpdateContractingAuthorityDto>,
   ): Promise<ContractingAuthority> {
     const authority = await this.findOne(id);
+
+    // Se company_id è presente, recupera l'entità Company e assegnala
+    if (data.company_id) {
+      const company = await this.companyRepository.findOne({
+        where: { company_id: data.company_id },
+      });
+      if (!company) {
+        throw new NotFoundException(
+          `Company with id ${data.company_id} not found`,
+        );
+      }
+      authority.company = company;
+      delete data.company_id;
+    }
+
     Object.assign(authority, data);
 
     try {
