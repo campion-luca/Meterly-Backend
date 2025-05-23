@@ -34,6 +34,8 @@ import { UserMasterDataModule } from './user-master-data/user-master-data.module
 import { VisiteExtraModule } from './visite-extra/visite-extra.module';
 import { ExtraVisit } from './visite-extra/visite-extra.entity';
 import { UserOperationLog } from './user-operation-log/user-operation-log.entity';
+import { AutolettureModule } from './autolettura/autolettura.module';
+import { Autolettura } from './autolettura/autolettura.entity';
 
 @Module({
   imports: [
@@ -61,6 +63,7 @@ import { UserOperationLog } from './user-operation-log/user-operation-log.entity
         EmploymentContractModule,
         StatesModule,
         UserProcurementModule,
+        AutolettureModule,
       ],
       useFactory: (configService: ConfigService) => ({
         type: 'postgres',
@@ -80,6 +83,7 @@ import { UserOperationLog } from './user-operation-log/user-operation-log.entity
           Company,
           UserOperationLog,
           Utility,
+          Autolettura,
           UserMasterData,
           EmploymentContract,
           UserAccessLog,
