@@ -7,87 +7,89 @@ import {
 } from 'typeorm';
 import { User } from '../users/user.entity';
 
-@Entity({ schema: 'core', name: 'visiteextra' })
-export class VisiteExtra {
-  @PrimaryGeneratedColumn({ name: 'idvisita' })
-  idVisita: number;
+@Entity({ schema: 'operations', name: 'extra_visits' })
+export class ExtraVisit {
+  @PrimaryGeneratedColumn({ name: 'visit_id' })
+  visitId: number;
 
   @ManyToOne(() => User)
-  @JoinColumn({ name: 'matropervisi' })
-  operatore: User;
+  @JoinColumn({ name: 'user_id' })
+  user: User;
 
-  @Column({ name: 'tipolevisita', type: 'char', length: 1 })
-  tipolevisita: string;
+  @Column({ name: 'visit_type', type: 'char', length: 1 })
+  visitType: string;
 
-  @Column({ name: 'lettattuvisi' })
-  lettattuvisi: string;
+  @Column({ name: 'visit_reading', length: 12 })
+  visitReading: string;
 
-  @Column({ name: 'datavisita', type: 'timestamp' })
-  datavisita: Date;
+  @Column({ name: 'visit_date', type: 'timestamp' })
+  visitDate: Date;
 
-  @Column({ name: 'oravisita', type: 'timestamp' })
-  oravisita: Date;
+  @Column({ name: 'visit_time', type: 'timestamp' })
+  visitTime: Date;
 
-  @Column({ name: 'notelettvisi', nullable: true })
-  notelettvisi: string;
+  @Column({ name: 'visit_notes', length: 100, nullable: true })
+  visitNotes?: string;
 
-  @Column({ name: 'nuovlocavisi', nullable: true })
-  nuovlocavisi: string;
+  @Column({ name: 'new_location', length: 100, nullable: true })
+  newLocation?: string;
 
-  @Column({ name: 'nuovindivisi', nullable: true })
-  nuovindivisi: string;
+  @Column({ name: 'new_address', length: 80, nullable: true })
+  newAddress?: string;
 
-  @Column({ name: 'nuovcivivisi', nullable: true })
-  nuovcivivisi: string;
+  @Column({ name: 'new_street_number', length: 8, nullable: true })
+  newStreetNumber?: string;
 
-  @Column({ name: 'nuovmatrvisi', nullable: true })
-  nuovmatrvisi: string;
+  @Column({ name: 'new_meter_id', length: 20, nullable: true })
+  newMeterId?: string;
 
-  @Column({ name: 'nuocifconvis', nullable: true })
-  nuocifconvis: number;
+  @Column({ name: 'new_meter_reading', nullable: true })
+  newMeterReading?: number;
 
-  @Column({ name: 'accerilevisi', type: 'char', length: 1, nullable: true })
-  accerilevisi: string;
+  @Column({
+    name: 'accessibility_detected',
+    type: 'char',
+    length: 1,
+    nullable: true,
+  })
+  accessibilityDetected?: string;
 
-  @Column({ name: 'latirilevisi', type: 'float', nullable: true })
-  latirilevisi: number;
+  @Column({ name: 'latitude_detected', type: 'float', nullable: true })
+  latitudeDetected?: number;
 
-  @Column({ name: 'longrilevisi', type: 'float', nullable: true })
-  longrilevisi: number;
+  @Column({ name: 'longitude_detected', type: 'float', nullable: true })
+  longitudeDetected?: number;
 
-  @Column({ name: 'altirilevisi', type: 'float', nullable: true })
-  altirilevisi: number;
+  @Column({ name: 'altitude_detected', type: 'float', nullable: true })
+  altitudeDetected?: number;
 
-  @Column({ name: 'istrilcoovis', type: 'timestamp', nullable: true })
-  istrilcoovis: Date;
+  @Column({ name: 'coordinates_timestamp', type: 'timestamp', nullable: true })
+  coordinatesTimestamp?: Date;
 
-  @Column({ name: 'precposivisi', nullable: true })
-  precposivisi: number;
+  @Column({ name: 'position_accuracy', nullable: true })
+  positionAccuracy?: number;
 
-  @Column({ name: 'precaltivisi', nullable: true })
-  precaltivisi: number;
+  @Column({ name: 'altitude_accuracy', nullable: true })
+  altitudeAccuracy?: number;
 
-  @Column({ name: 'nuovubicvisi', nullable: true })
-  nuovubicvisi: string;
+  @Column({ name: 'new_installation', length: 80, nullable: true })
+  newInstallation?: string;
 
-  @Column({ name: 'nuotipubivis', nullable: true })
-  nuotipubivis: string;
+  @Column({ name: 'new_installation_code', length: 20, nullable: true })
+  newInstallationCode?: string;
 
-  @Column({ name: 'nuoragsocvis', nullable: true })
-  nuoragsocvis: string;
+  @Column({ name: 'new_company_name', length: 80, nullable: true })
+  newCompanyName?: string;
 
-  @Column({ name: 'infodispvisi', nullable: true })
-  infodispvisi: string;
+  @Column({ name: 'device_info', length: 50, nullable: true })
+  deviceInfo?: string;
 
-  @Column({ name: 'confervisita', nullable: true })
-  confervisita: number;
+  @Column({ name: 'visit_confirmed', nullable: true })
+  visitConfirmed?: number;
 
-  @Column({ name: 'istaricevisi', type: 'timestamp', nullable: true })
-  istaricevisi: Date;
+  @Column({ name: 'visit_received_at', type: 'timestamp', nullable: true })
+  visitReceivedAt?: Date;
 
-  @Column({ name: 'idrestivisit', nullable: true })
-  idrestivisit: number;
-
-  @Column({ name: 'assoautenvis', nullable: true })
-  assoautenvis: number;
+  @Column({ name: 'visit_return_id', nullable: true })
+  visitReturnId?: number;
 }

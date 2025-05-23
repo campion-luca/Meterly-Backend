@@ -9,16 +9,13 @@ import { User } from '../users/user.entity';
 
 @Entity({ schema: 'security', name: 'user_access_logs' })
 export class UserAccessLog {
-  @PrimaryGeneratedColumn()
-  access_log_id: number;
+  @PrimaryGeneratedColumn({ name: 'access_log_id' })
+  accessLogId: number;
 
   @ManyToOne(() => User, (user) => user.accessLogs)
   @JoinColumn({ name: 'user_id' })
   user: User;
 
-  @Column({ type: 'timestamp', default: () => 'now()' })
-  access_date: Date;
-
-  @Column({ length: 100 })
-  action: string;
+  @Column({ name: 'access_date', type: 'timestamp', default: () => 'now()' })
+  accessDate: Date;
 }

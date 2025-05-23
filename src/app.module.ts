@@ -31,6 +31,9 @@ import { UserAccessLog } from './user-access-log/user-access-log.entity';
 import { EmploymentContract } from './employment-contract/employment-contract.entity';
 import { EmploymentContractModule } from './employment-contract/employment-contract.module';
 import { UserMasterDataModule } from './user-master-data/user-master-data.module';
+import { VisiteExtraModule } from './visite-extra/visite-extra.module';
+import { ExtraVisit } from './visite-extra/visite-extra.entity';
+import { UserOperationLog } from './user-operation-log/user-operation-log.entity';
 
 @Module({
   imports: [
@@ -48,10 +51,12 @@ import { UserMasterDataModule } from './user-master-data/user-master-data.module
         LoadModule,
         Procurement,
         RolesModule,
+        UserOperationLog,
         WorkModule,
         UtenzeModule,
         LoadAssignmentModule,
         VisitModule,
+        VisiteExtraModule,
         UserMasterDataModule,
         EmploymentContractModule,
         StatesModule,
@@ -73,12 +78,14 @@ import { UserMasterDataModule } from './user-master-data/user-master-data.module
           ContractingAuthority,
           Procurement,
           Company,
+          UserOperationLog,
           Utility,
           UserMasterData,
           EmploymentContract,
           UserAccessLog,
           Visit,
           State,
+          ExtraVisit,
           UserProcurement,
         ],
         synchronize: false,

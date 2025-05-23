@@ -12,7 +12,7 @@ import { Role } from '../roles/roles.entity';
 import { UpdateOperatorDto } from './dto/update-operator.dto';
 import { UserMasterData } from '../user-master-data/user-master-data.entity';
 import { UserResponseDto } from './dto/response-operator.dto';
-
+import * as bcrypt from 'bcrypt';
 @Injectable()
 export class UserService {
   constructor(
@@ -162,10 +162,12 @@ export class UserService {
       );
     }
 
+    const saltRounds = 10;
+    const hashedPassword = await bcrypt.hash(operatorData.password, saltRounds);
     // Crea l'utente con masterData incluso
     const user = this.usersRepository.create({
       username: operatorData.username,
-      password: operatorData.password,
+      password: hashedPassword,
       user_number: operatorData.user_number,
       role,
       is_active: true,

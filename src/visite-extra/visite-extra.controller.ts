@@ -9,7 +9,7 @@ import {
 } from '@nestjs/common';
 import { VisiteExtraService } from './visite-extra.service';
 
-@Controller('visite-extra')
+@Controller('extra_visits')
 export class VisiteExtraController {
   constructor(private readonly visiteExtraService: VisiteExtraService) {}
 

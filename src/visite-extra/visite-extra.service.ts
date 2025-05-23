@@ -1,14 +1,13 @@
-// src/visite-extra/visite-extra.service.ts
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
-import { VisiteExtra } from './visite-extra.entity';
+import { ExtraVisit } from './visite-extra.entity';
 
 @Injectable()
 export class VisiteExtraService {
   constructor(
-    @InjectRepository(VisiteExtra)
-    private readonly visiteExtraRepository: Repository<VisiteExtra>,
+    @InjectRepository(ExtraVisit)
+    private readonly visiteExtraRepository: Repository<ExtraVisit>,
   ) {}
 
   async findAll() {
@@ -17,17 +16,17 @@ export class VisiteExtraService {
 
   async findOne(id: number) {
     return this.visiteExtraRepository.findOne({
-      where: { idVisita: id },
+      where: { visitId: id },
       relations: ['operatore'],
     });
   }
 
-  async create(data: Partial<VisiteExtra>) {
+  async create(data: Partial<ExtraVisit>) {
     const visita = this.visiteExtraRepository.create(data);
     return this.visiteExtraRepository.save(visita);
   }
 
-  async update(id: number, data: Partial<VisiteExtra>) {
+  async update(id: number, data: Partial<ExtraVisit>) {
     await this.visiteExtraRepository.update(id, data);
     return this.findOne(id);
   }

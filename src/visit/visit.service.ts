@@ -13,14 +13,14 @@ export class VisitService {
 
   async findAll() {
     return this.visitaRepository.find({
-      relations: ['operatore', 'utenza', 'caricovisit'],
+      relations: ['operator', 'utility', 'load'],
     });
   }
 
   async findOne(id: number) {
     return this.visitaRepository.findOne({
       where: { visit_id: id },
-      relations: ['operatore', 'utenza', 'caricovisit'],
+      relations: ['operator', 'utility', 'load'],
     });
   }
 

@@ -24,8 +24,7 @@ export class AuthService {
   login(operator: User) {
     const payload = {
       username: operator.username,
-      sub: operator.user_id,
-      role: operator.role?.role_name || null,
+      password: operator.password,
     };
 
     return {
