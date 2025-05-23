@@ -1,10 +1,4 @@
-import {
-  IsString,
-  IsNotEmpty,
-  IsNumber,
-  IsDateString,
-  Length,
-} from 'class-validator';
+import { IsString, IsNotEmpty, IsDateString, Length } from 'class-validator';
 
 export class CreateAutoletturaDto {
   @IsString()
@@ -12,8 +6,8 @@ export class CreateAutoletturaDto {
   @Length(1, 20)
   matricola: string;
 
-  @IsNumber()
-  lettura: number;
+  @IsString()
+  lettura: string;
 
   @IsString()
   @IsNotEmpty()

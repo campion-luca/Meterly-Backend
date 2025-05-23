@@ -3,12 +3,14 @@ import { JwtService } from '@nestjs/jwt';
 import { UserService } from '../users/user.service';
 import { User } from '../users/user.entity';
 import * as bcrypt from 'bcrypt';
+import { UserAccessLogService } from '../user-access-log/users-access-log.service';
 
 @Injectable()
 export class AuthService {
   constructor(
     private readonly operatorService: UserService,
     private readonly jwtService: JwtService,
+    private readonly accessLogService: UserAccessLogService,
   ) {}
 
   async validateUser(username: string, password: string): Promise<User> {
@@ -21,10 +23,18 @@ export class AuthService {
 
     return operator;
   }
-  login(operator: User) {
+
+  async login(operator: User) {
+    // Salva log di accesso
+    await this.accessLogService.create({
+      userId: operator.user_id,
+      accessDate: new Date(),
+    });
+
     const payload = {
+      sub: operator.user_id,
       username: operator.username,
-      password: operator.password,
+      role: operator.role?.role_name,
     };
 
     return {

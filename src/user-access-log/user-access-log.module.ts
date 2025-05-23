@@ -9,5 +9,6 @@ import { User } from '../users/user.entity';
   imports: [TypeOrmModule.forFeature([UserAccessLog, User])],
   controllers: [UserAccessLogController],
   providers: [UserAccessLogService],
+  exports: [UserAccessLogService],
 })
 export class UserAccessLogModule {}

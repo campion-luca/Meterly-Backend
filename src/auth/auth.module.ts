@@ -5,10 +5,12 @@ import { JwtStrategy } from '../jwt/jwt.strategy';
 import { UserModule } from '../users/user.module';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { AuthController } from './auth.controller';
+import { UserAccessLogModule } from '../user-access-log/user-access-log.module';
 
 @Module({
   imports: [
     ConfigModule,
+    UserAccessLogModule,
     JwtModule.registerAsync({
       imports: [ConfigModule],
       inject: [ConfigService],

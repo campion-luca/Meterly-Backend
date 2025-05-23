@@ -1,11 +1,4 @@
-import {
-  Entity,
-  PrimaryGeneratedColumn,
-  Column,
-  ManyToOne,
-  JoinColumn,
-} from 'typeorm';
-import { Utility } from '../utilities/utenze.entity';
+import { Entity, PrimaryGeneratedColumn, Column } from 'typeorm';
 
 @Entity({ schema: 'operations', name: 'autoletture' })
 export class Autolettura {
@@ -15,19 +8,12 @@ export class Autolettura {
   @Column({ length: 20 })
   matricola: string;
 
-  @Column()
-  lettura: number;
+  @Column({ length: 20 })
+  lettura: string;
 
   @Column({ length: 100 })
   costruttore: string;
 
   @Column({ type: 'date' })
   datavisita: Date;
-
-  @ManyToOne(() => Utility, (utility) => utility.meter_serial_number)
-  @JoinColumn({
-    name: 'matricola',
-    referencedColumnName: 'meter_serial_number',
-  })
-  utility: Utility;
 }
