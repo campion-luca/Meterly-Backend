@@ -7,6 +7,8 @@ import {
   Delete,
   Param,
   Body,
+  Headers,
+  Query,
 } from '@nestjs/common';
 import { VisitService } from './visit.service';
 
@@ -15,8 +17,16 @@ export class VisitController {
   constructor(private readonly visiteService: VisitService) {}
 
   @Get()
-  findAll() {
-    return this.visiteService.findAll();
+  findAll(
+    @Headers('x-tenant-id') procurementId: string,
+    @Query('work_name') workId: string,
+    @Query('utility_id') utilityId: string,
+  ) {
+    return this.visiteService.findAll(
+      workId,
+      Number(procurementId),
+      Number(utilityId),
+    );
   }
 
   @Get(':id')

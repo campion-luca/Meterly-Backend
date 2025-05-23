@@ -11,10 +11,22 @@ export class VisitService {
     private readonly visitaRepository: Repository<Visit>,
   ) {}
 
-  async findAll() {
-    return this.visitaRepository.find({
-      relations: ['operator', 'utility', 'load'],
-    });
+  async findAll(
+    workName: string,
+    procurementId: number,
+    utilityId: number,
+  ): Promise<Visit[]> {
+    return this.visitaRepository
+      .createQueryBuilder('visit')
+      .leftJoinAndSelect('visit.utility', 'utility')
+      .leftJoinAndSelect('utility.work', 'work')
+      .leftJoinAndSelect('work.procurement', 'procurement')
+      .where('work.work_name = :workName', { workName })
+      .andWhere('procurement.procurement_id = :procurementId', {
+        procurementId,
+      })
+      .andWhere('utility.utility_id = :utilityId', { utilityId })
+      .getMany();
   }
 
   async findOne(id: number) {

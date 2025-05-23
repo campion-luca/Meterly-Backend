@@ -30,6 +30,7 @@ export class AuthService {
     return {
       access_token: this.jwtService.sign(payload),
       username: operator.username,
+      user_id: operator.user_id,
       role_name: operator.role?.role_name || null,
     };
   }
