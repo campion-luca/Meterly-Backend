@@ -7,5 +7,5 @@ export class CreateUserProcurementDto {
 
   @IsInt()
   @IsPositive()
-  contractId: number;
+  procurementId: number;
 }

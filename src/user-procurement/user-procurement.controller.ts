@@ -49,7 +49,7 @@ export class UserProcurementController {
   async create(
     @Body() dto: CreateUserProcurementDto,
   ): Promise<UserProcurement> {
-    return this.service.create(dto.operatorId, dto.contractId);
+    return this.service.create(dto.operatorId, dto.procurementId);
   }
 
   @Delete()
