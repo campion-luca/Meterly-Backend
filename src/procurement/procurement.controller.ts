@@ -23,7 +23,10 @@ export class ProcurementController {
   ): Promise<ResponseProcurementDto[]> {
     return this.procurementService.findAll(id);
   }
-
+  @Get()
+  findAllin(): Promise<ResponseProcurementDto[]> {
+    return this.procurementService.findAllin();
+  }
   @Post()
   create(@Body() dto: CreateProcurementDto) {
     return this.procurementService.create(dto);

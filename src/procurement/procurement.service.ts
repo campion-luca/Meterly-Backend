@@ -40,6 +40,22 @@ export class ProcurementService {
     }));
   }
 
+  async findAllin(): Promise<ResponseProcurementDto[]> {
+    const procurements = await this.procurementRepo.find({
+      relations: ['contractingAuthority'],
+    });
+
+    return procurements.map((p) => ({
+      procurement_id: p.procurement_id,
+      procurement_name: p.procurement_name,
+      contracting_authority_id:
+        p.contractingAuthority?.contracting_authority_id,
+      start_date: p.start_date,
+      end_date: p.end_date,
+      description: p.description,
+    }));
+  }
+
   async findOne(id: number): Promise<ResponseProcurementDto> {
     const p = await this.procurementRepo.findOne({
       where: { procurement_id: id },
