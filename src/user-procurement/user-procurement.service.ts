@@ -1,4 +1,8 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import {
+  Injectable,
+  NotFoundException,
+  ConflictException,
+} from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { UserProcurement } from './user-procurement.entity';
@@ -42,6 +46,22 @@ export class UserProcurementService {
       );
     }
 
+    // 🔍 Verifica se esiste già una relazione user-procurement
+    const existing = await this.userProcurementRepository.findOne({
+      where: {
+        user: { user_id: userId },
+        procurement: { procurement_id: procurementId },
+      },
+      relations: ['user', 'procurement'],
+    });
+
+    if (existing) {
+      throw new ConflictException(
+        `User ${userId} is already associated with procurement ${procurementId}`,
+      );
+    }
+
+    // ✅ Crea la nuova relazione
     const newRelation = this.userProcurementRepository.create({
       user,
       procurement,

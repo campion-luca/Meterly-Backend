@@ -55,14 +55,14 @@ export class UserService {
     }));
   }
 
-  async findOne(id: number): Promise<User> {
+  async findOne(id: number, options?: { relations?: string[] }): Promise<User> {
     if (!id) {
       throw new BadRequestException('Operator ID is required');
     }
 
     const operator = await this.usersRepository.findOne({
       where: { user_id: id },
-      relations: ['role', 'masterData'],
+      relations: options?.relations ?? ['role', 'masterData'], // fallback default
     });
 
     if (!operator) {

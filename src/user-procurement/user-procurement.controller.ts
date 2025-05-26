@@ -11,6 +11,7 @@ import { UserProcurementService } from './user-procurement.service';
 import { UserService } from '../users/user.service';
 import { CreateUserProcurementDto } from './dto/create-user-procurement.dto';
 import { UserProcurement } from './user-procurement.entity';
+import { ResponseUserProcurementDto } from './dto/response-user-procurement.dto';
 
 @Controller('operators-procurements')
 export class UserProcurementController {
@@ -29,22 +30,31 @@ export class UserProcurementController {
     return this.service.findByOperator(operatorId);
   }
 
-  @Get('by-contract/:contractId')
-  async findByContract(@Param('contractId') contractId: number) {
-    // 1. Prendo la lista degli operatori associati al contratto
-    const operatorsContracts = await this.service.findByContract(contractId);
+  @Get('by-procurement/:procurementId')
+  async findByContract(
+    @Param('procurementId') procurementID: number,
+  ): Promise<ResponseUserProcurementDto[]> {
+    const operatorsContracts = await this.service.findByContract(procurementID);
 
-    // 2. Estraggo gli operatorId unici (opzionale, per evitare duplicati)
     const operatorIds = [
-      ...new Set(operatorsContracts.map((item) => item.user_procurement_id)),
+      ...new Set(operatorsContracts.map((item) => item.user.user_id)),
     ];
 
-    // 3. Chiamo findOne per ogni operatorId, eseguendoli in parallelo con Promise.all
-    return await Promise.all(
-      operatorIds.map((id) => this.OperatorsService.findOne(id)),
+    const users = await Promise.all(
+      operatorIds.map((id) =>
+        this.OperatorsService.findOne(id, { relations: ['masterData'] }),
+      ),
     );
-  }
 
+    // Mappa ogni user nel DTO
+    return users.map((user) => {
+      const dto = new ResponseUserProcurementDto();
+      dto.name = user.masterData?.first_name || '';
+      dto.surname = user.masterData?.last_name || '';
+      dto.matricola = user.user_number || '';
+      return dto;
+    });
+  }
   @Post()
   async create(
     @Body() dto: CreateUserProcurementDto,
