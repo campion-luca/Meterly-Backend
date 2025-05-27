@@ -17,7 +17,6 @@ export class WorkService {
           procurement_id: procurementId,
         },
       },
-      relations: ['procurement'],
     });
   }
 

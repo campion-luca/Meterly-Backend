@@ -13,6 +13,9 @@ export class Work {
   @Column({ type: 'date', nullable: true })
   start_date: string;
 
+  @Column({ length: 100, nullable: true })
+  work_description: string;
+
   @Column({ type: 'date', nullable: true })
   end_date: string;
 
