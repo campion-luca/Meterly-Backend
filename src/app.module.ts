@@ -36,6 +36,8 @@ import { ExtraVisit } from './visite-extra/visite-extra.entity';
 import { UserOperationLog } from './user-operation-log/user-operation-log.entity';
 import { AutolettureModule } from './autolettura/autolettura.module';
 import { Autolettura } from './autolettura/autolettura.entity';
+import { ProtectedModule } from './protected/protected.module';
+import { TtsWebhookModule } from './lorawan/lorawan.module';
 
 @Module({
   imports: [
@@ -58,12 +60,14 @@ import { Autolettura } from './autolettura/autolettura.entity';
         UtenzeModule,
         LoadAssignmentModule,
         VisitModule,
+        ProtectedModule,
         VisiteExtraModule,
         UserMasterDataModule,
         EmploymentContractModule,
         StatesModule,
         UserProcurementModule,
         AutolettureModule,
+        TtsWebhookModule,
       ],
       useFactory: (configService: ConfigService) => ({
         type: 'postgres',

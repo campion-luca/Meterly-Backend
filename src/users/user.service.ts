@@ -13,6 +13,7 @@ import { UpdateOperatorDto } from './dto/update-operator.dto';
 import { UserMasterData } from '../user-master-data/user-master-data.entity';
 import { UserResponseDto } from './dto/response-operator.dto';
 import * as bcrypt from 'bcrypt';
+
 @Injectable()
 export class UserService {
   constructor(
@@ -31,7 +32,7 @@ export class UserService {
 
     return this.usersRepository.findOne({
       where: { username },
-      relations: ['role'],
+      relations: ['role', 'selectedProcurement'],
     });
   }
 
@@ -215,6 +216,29 @@ export class UserService {
 
     return this.usersRepository.findOne({
       where: { username },
+    });
+  }
+  async userHasProcurementAccess(
+    userId: number,
+    procurementId: number,
+  ): Promise<boolean> {
+    const user = await this.usersRepository.findOne({
+      where: { user_id: userId },
+      relations: ['procurements', 'procurements.procurement'],
+    });
+
+    if (!user || !user.procurements) return false;
+
+    return user.procurements.some(
+      (p) => p.procurement && p.procurement.procurement_id === procurementId,
+    );
+  }
+  async setUserSelectedProcurement(
+    userId: number,
+    procurementId: number,
+  ): Promise<void> {
+    await this.usersRepository.update(userId, {
+      selectedProcurement: { procurement_id: procurementId },
     });
   }
 }

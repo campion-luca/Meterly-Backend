@@ -6,11 +6,16 @@ import {
   Param,
   Body,
   Put,
+  UseGuards,
+  UnauthorizedException,
+  Req,
 } from '@nestjs/common';
 import { UserService } from './user.service';
 import { User } from './user.entity';
 import { CreateOperatorDto } from './dto/create-operator.dto';
 import { UserResponseDto } from './dto/response-operator.dto';
+import { SetProcurementDto } from './dto/set-procurement.dto';
+import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 
 @Controller('operators')
 export class UserController {
@@ -51,5 +56,30 @@ export class UserController {
   @Delete(':id')
   delete(@Param('id') id: number): Promise<void> {
     return this.operatorsService.delete(id);
+  }
+
+  @Post('/set-procurement')
+  @UseGuards(JwtAuthGuard)
+  async setProcurement(
+    @Body() body: SetProcurementDto,
+    @Req() req: Request & { user: User },
+  ) {
+    const userId = req.user.user_id;
+    const { procurementId } = body;
+
+    const canAccess = await this.operatorsService.userHasProcurementAccess(
+      userId,
+      procurementId,
+    );
+
+    if (!canAccess) {
+      throw new UnauthorizedException('Non puoi accedere a questo procurement');
+    }
+
+    await this.operatorsService.setUserSelectedProcurement(
+      userId,
+      procurementId,
+    );
+    return { message: 'Procurement selezionato' };
   }
 }

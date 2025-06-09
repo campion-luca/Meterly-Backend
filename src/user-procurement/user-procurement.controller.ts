@@ -6,12 +6,14 @@ import {
   Query,
   Param,
   Body,
+  UseGuards,
 } from '@nestjs/common';
 import { UserProcurementService } from './user-procurement.service';
 import { UserService } from '../users/user.service';
 import { CreateUserProcurementDto } from './dto/create-user-procurement.dto';
 import { UserProcurement } from './user-procurement.entity';
 import { ResponseUserProcurementDto } from './dto/response-user-procurement.dto';
+import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 
 @Controller('operators-procurements')
 export class UserProcurementController {
@@ -25,6 +27,7 @@ export class UserProcurementController {
     return this.service.findAll();
   }
 
+  @UseGuards(JwtAuthGuard)
   @Get('by-operator/:operatorId')
   findByOperator(@Param('operatorId') operatorId: number) {
     return this.service.findByOperator(operatorId);

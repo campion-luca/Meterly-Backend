@@ -14,6 +14,7 @@ import { UserProcurement } from '../user-procurement/user-procurement.entity';
 import { LoadAssignment } from '../load-assignment/load-assignment.entity';
 import { Visit } from '../visit/visit.entity';
 import { UserAccessLog } from '../user-access-log/user-access-log.entity';
+import { Procurement } from '../procurement/procurement.entity';
 
 @Entity({ schema: 'core', name: 'users' })
 export class User {
@@ -53,4 +54,8 @@ export class User {
 
   @OneToMany(() => UserAccessLog, (log) => log.user)
   accessLogs: UserAccessLog[];
+
+  @ManyToOne(() => Procurement, { nullable: true })
+  @JoinColumn({ name: 'selected_procurement_id' })
+  selectedProcurement?: Procurement;
 }

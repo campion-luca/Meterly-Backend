@@ -33,15 +33,13 @@ export class AuthService {
 
     const payload = {
       sub: operator.user_id,
-      username: operator.username,
-      role: operator.role?.role_name,
+      role: operator.role,
     };
 
     return {
       access_token: this.jwtService.sign(payload),
       username: operator.username,
-      user_id: operator.user_id,
-      role_name: operator.role?.role_name || null,
+      selectedProcurement: operator.selectedProcurement?.procurement_id,
     };
   }
 }

@@ -19,7 +19,6 @@ export class WorkService {
       },
     });
   }
-
   async findOne(id: string): Promise<Work> {
     const work = await this.workRepository.findOne({
       where: { work_name: id },
