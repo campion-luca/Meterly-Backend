@@ -6,21 +6,42 @@ import {
   Delete,
   Param,
   Body,
-  Headers,
   Query,
+  UseGuards,
+  Req,
+  UnauthorizedException,
 } from '@nestjs/common';
 import { UtenzeService } from './utenze.service';
 import { Utility } from './utenze.entity';
+import { JwtAuthGuard } from '../auth/jwt-auth.guard';
+import { User } from '../users/user.entity';
+import { UserService } from '../users/user.service';
 
 @Controller('utenze')
 export class UtenzeController {
-  constructor(private readonly utenzeService: UtenzeService) {}
+  constructor(
+    private readonly utenzeService: UtenzeService,
+    private readonly userService: UserService,
+  ) {}
+  @UseGuards(JwtAuthGuard)
   @Get()
-  findAll(
-    @Headers('x-tenant-id') procurementId: string,
+  async findAll(
+    @Req() req: Request & { user: User },
     @Query('work_name') workId: string,
   ): Promise<Utility[]> {
-    return this.utenzeService.findAll(workId, Number(procurementId));
+    const userId = req.user.user_id;
+
+    const user = await this.userService.findOne(userId, {
+      relations: ['selectedProcurement'],
+    });
+
+    if (!user?.selectedProcurement) {
+      throw new UnauthorizedException('Nessun procurement selezionato');
+    }
+    return this.utenzeService.findAll(
+      workId,
+      Number(user.selectedProcurement.procurement_id),
+    );
   }
 
   @Get(':id')
