@@ -6,24 +6,42 @@ import {
   Delete,
   Param,
   Body,
-  Headers,
   Query,
+  UseGuards,
+  Req,
+  UnauthorizedException,
 } from '@nestjs/common';
 import { LoadService } from './loads.service';
 import { Load } from './loads.entity';
+import { JwtAuthGuard } from '../auth/jwt-auth.guard';
+import { User } from '../users/user.entity';
+import { UserService } from '../users/user.service';
 
 @Controller('loads')
 export class LoadController {
-  constructor(private readonly loadService: LoadService) {}
+  constructor(
+    private readonly loadService: LoadService,
+    private readonly userService: UserService,
+  ) {}
 
+  @UseGuards(JwtAuthGuard)
   @Get()
-  findByWorkAndProcurement(
-    @Headers('x-tenant-id') procurementId: string,
+  async findByWorkAndProcurement(
+    @Req() req: Request & { user: User },
     @Query('work_name') workId: string,
   ): Promise<Load[]> {
+    const userId = req.user.user_id;
+
+    const user = await this.userService.findOne(userId, {
+      relations: ['selectedProcurement'],
+    });
+
+    if (!user?.selectedProcurement) {
+      throw new UnauthorizedException('Nessun procurement selezionato');
+    }
     return this.loadService.findByWorkAndProcurement(
       workId,
-      Number(procurementId),
+      Number(user.selectedProcurement.procurement_id),
     );
   }
 
