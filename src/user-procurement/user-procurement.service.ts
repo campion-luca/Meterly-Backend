@@ -79,7 +79,9 @@ export class UserProcurementService {
 
   async findByOperator(userId: number): Promise<UserProcurement[]> {
     return this.userProcurementRepository.find({
-      where: { user: { user_id: userId } },
+      where: {
+        user: { user_id: userId },
+      },
       relations: ['procurement'],
     });
   }

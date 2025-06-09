@@ -7,6 +7,7 @@ import {
   Param,
   Body,
   UseGuards,
+  Req,
 } from '@nestjs/common';
 import { UserProcurementService } from './user-procurement.service';
 import { UserService } from '../users/user.service';
@@ -26,11 +27,13 @@ export class UserProcurementController {
   findAll() {
     return this.service.findAll();
   }
-
   @UseGuards(JwtAuthGuard)
-  @Get('by-operator/:operatorId')
-  findByOperator(@Param('operatorId') operatorId: number) {
-    return this.service.findByOperator(operatorId);
+  @Get('by-operator')
+  async findByOperator(
+    @Req() req: Request & { user: { user_id: number } },
+  ): Promise<UserProcurement[]> {
+    const userId = req.user.user_id;
+    return this.service.findByOperator(userId);
   }
 
   @Get('by-procurement/:procurementId')
