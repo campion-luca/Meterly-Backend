@@ -12,14 +12,14 @@ export class LoadAssignmentService {
 
   async findAll(): Promise<LoadAssignment[]> {
     return this.loadAssignmentRepository.find({
-      relations: ['load', 'operator'],
+      relations: ['load', 'user'],
     });
   }
 
   async findOne(id: number): Promise<LoadAssignment> {
     const assignment = await this.loadAssignmentRepository.findOne({
       where: { assignment_id: id },
-      relations: ['load', 'operator'],
+      relations: ['load', 'user'],
     });
     if (!assignment) {
       throw new NotFoundException(`LoadAssignment ${id} not found`);

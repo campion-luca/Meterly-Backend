@@ -21,11 +21,22 @@ import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 export class UserController {
   constructor(private readonly operatorsService: UserService) {}
 
+  @UseGuards(JwtAuthGuard)
   @Get()
-  findAll(): Promise<User[]> {
-    return this.operatorsService.findAll({
-      relations: ['masterData', 'role'],
+  async findAll(@Req() req: Request & { user: User }): Promise<User[]> {
+    const userId = req.user.user_id;
+
+    const user = await this.operatorsService.findOne(userId, {
+      relations: ['selectedProcurement'],
     });
+
+    if (!user?.selectedProcurement) {
+      throw new UnauthorizedException('Nessun procurement selezionato');
+    }
+
+    const procurementId = user.selectedProcurement.procurement_id;
+
+    return this.operatorsService.findAllByProcurement(procurementId);
   }
 
   @Get('/only-user')
