@@ -39,6 +39,7 @@ export class UserController {
     return this.operatorsService.findAllByProcurement(procurementId);
   }
 
+  @UseGuards(JwtAuthGuard)
   @Get('/only-user')
   findOnlyUser(): Promise<UserResponseDto[]> {
     return this.operatorsService.findOnlyUser({
@@ -46,16 +47,19 @@ export class UserController {
     });
   }
 
+  @UseGuards(JwtAuthGuard)
   @Get(':id')
   findOne(@Param('id') id: number): Promise<User> {
     return this.operatorsService.findOne(id);
   }
 
+  @UseGuards(JwtAuthGuard)
   @Post()
   async create(@Body() createOperatorDto: CreateOperatorDto) {
     return this.operatorsService.create(createOperatorDto);
   }
 
+  @UseGuards(JwtAuthGuard)
   @Put(':id')
   update(
     @Param('id') id: number,
@@ -64,6 +68,7 @@ export class UserController {
     return this.operatorsService.update(id, updateData);
   }
 
+  @UseGuards(JwtAuthGuard)
   @Delete(':id')
   delete(@Param('id') id: number): Promise<void> {
     return this.operatorsService.delete(id);
