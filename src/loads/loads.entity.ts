@@ -16,6 +16,9 @@ export class Load {
   @PrimaryGeneratedColumn()
   load_id: number;
 
+  @Column({ length: 30 })
+  load_name: string;
+
   @Column({ type: 'date' })
   load_date: string;
 
