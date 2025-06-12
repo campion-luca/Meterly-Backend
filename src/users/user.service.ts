@@ -42,15 +42,20 @@ export class UserService {
     });
   }
 
-  async findById(
-    id: number,
-    options?: { relations?: string[] },
-  ): Promise<User | null> {
-    return this.usersRepository.findOne({
-      where: { user_id: id },
-      relations: options?.relations ?? [],
+  async findByProcurementId(procurementId: number): Promise<User[]> {
+    return this.usersRepository.find({
+      where: {
+        selectedProcurement: {
+          procurement_id: procurementId,
+        },
+        role: {
+          role_name: 'OPERATOR',
+        },
+      },
+      relations: ['masterData', 'role', 'selectedProcurement'],
     });
   }
+
   async findOnlyUser(options?: {
     relations?: string[];
   }): Promise<UserResponseDto[]> {

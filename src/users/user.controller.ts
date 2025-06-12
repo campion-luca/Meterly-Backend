@@ -27,18 +27,36 @@ export class UserController {
   async findAll(@Req() req: Request & { user: User }): Promise<User[]> {
     const user = req.user;
 
-    const isAdmin =
-      user.role?.role_name === 'ADMIN' || user.role?.role_name === 'SUPERADMIN';
+    const role = user.role?.role_name;
+    const isAdmin = role === 'ADMIN' || role === 'SUPERADMIN';
+    const isSupervisor = role === 'SUPERVISOR';
 
-    if (!isAdmin) {
-      throw new ForbiddenException(
-        'Non hai i permessi per visualizzare tutti gli operatori',
+    if (isAdmin) {
+      // Admin o Superadmin vede tutti
+      return this.operatorsService.findAll({
+        relations: ['masterData', 'role'],
+      });
+    }
+
+    if (isSupervisor) {
+      // Supervisor: trova operatori con stessa commessa (selectedProcurement)
+      const currentUser = await this.operatorsService.findOne(user.user_id, {
+        relations: ['selectedProcurement'],
+      });
+
+      if (!currentUser?.selectedProcurement) {
+        throw new UnauthorizedException('Nessun procurement selezionato');
+      }
+
+      return this.operatorsService.findByProcurementId(
+        currentUser.selectedProcurement.procurement_id,
       );
     }
 
-    return this.operatorsService.findAll({
-      relations: ['masterData', 'role'],
-    });
+    // Tutti gli altri
+    throw new ForbiddenException(
+      'Non hai i permessi per visualizzare gli operatori',
+    );
   }
 
   @UseGuards(JwtAuthGuard)
