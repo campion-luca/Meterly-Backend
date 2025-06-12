@@ -41,17 +41,16 @@ export class UserService {
       relations: options?.relations ?? [],
     });
   }
-  async findAllByProcurement(procurementId: number): Promise<User[]> {
-    return this.usersRepository.find({
-      where: {
-        selectedProcurement: {
-          procurement_id: procurementId,
-        },
-      },
-      relations: ['masterData', 'role'],
+
+  async findById(
+    id: number,
+    options?: { relations?: string[] },
+  ): Promise<User | null> {
+    return this.usersRepository.findOne({
+      where: { user_id: id },
+      relations: options?.relations ?? [],
     });
   }
-
   async findOnlyUser(options?: {
     relations?: string[];
   }): Promise<UserResponseDto[]> {

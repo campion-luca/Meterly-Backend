@@ -8,6 +8,7 @@ import {
   Put,
   UseGuards,
   UnauthorizedException,
+  ForbiddenException,
   Req,
 } from '@nestjs/common';
 import { UserService } from './user.service';
@@ -23,7 +24,18 @@ export class UserController {
 
   @UseGuards(JwtAuthGuard)
   @Get()
-  findAll(): Promise<User[]> {
+  async findAll(@Req() req: Request & { user: User }): Promise<User[]> {
+    const user = req.user;
+
+    const isAdmin =
+      user.role?.role_name === 'ADMIN' || user.role?.role_name === 'SUPERADMIN';
+
+    if (!isAdmin) {
+      throw new ForbiddenException(
+        'Non hai i permessi per visualizzare tutti gli operatori',
+      );
+    }
+
     return this.operatorsService.findAll({
       relations: ['masterData', 'role'],
     });
