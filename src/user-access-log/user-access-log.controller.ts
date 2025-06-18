@@ -6,11 +6,14 @@ import {
   Patch,
   Param,
   Delete,
+  UseGuards,
 } from '@nestjs/common';
 import { UserAccessLogService } from './users-access-log.service';
 import { CreateUserAccessLogDto } from './dto/create-user-access.dto';
 import { UpdateUserAccessLogDto } from './dto/update-user-access.dto';
+import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 
+@UseGuards(JwtAuthGuard)
 @Controller('user-access-logs')
 export class UserAccessLogController {
   constructor(private readonly service: UserAccessLogService) {}

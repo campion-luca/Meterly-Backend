@@ -18,11 +18,11 @@ import { UserResponseDto } from './dto/response-operator.dto';
 import { SetProcurementDto } from './dto/set-procurement.dto';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 
+@UseGuards(JwtAuthGuard)
 @Controller('operators')
 export class UserController {
   constructor(private readonly operatorsService: UserService) {}
 
-  @UseGuards(JwtAuthGuard)
   @Get()
   async findAll(@Req() req: Request & { user: User }): Promise<User[]> {
     const user = req.user;
@@ -59,7 +59,6 @@ export class UserController {
     );
   }
 
-  @UseGuards(JwtAuthGuard)
   @Get('/only-user')
   findOnlyUser(): Promise<UserResponseDto[]> {
     return this.operatorsService.findOnlyUser({
@@ -67,13 +66,11 @@ export class UserController {
     });
   }
 
-  @UseGuards(JwtAuthGuard)
   @Get(':id')
   findOne(@Param('id') id: number): Promise<User> {
     return this.operatorsService.findOne(id);
   }
 
-  @UseGuards(JwtAuthGuard)
   @Post()
   async create(@Body() createOperatorDto: CreateOperatorDto) {
     return this.operatorsService.create(createOperatorDto);

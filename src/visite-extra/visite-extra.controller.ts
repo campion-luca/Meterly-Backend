@@ -6,9 +6,12 @@ import {
   Delete,
   Param,
   Body,
+  UseGuards,
 } from '@nestjs/common';
 import { VisiteExtraService } from './visite-extra.service';
+import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 
+@UseGuards(JwtAuthGuard)
 @Controller('extra_visits')
 export class VisiteExtraController {
   constructor(private readonly visiteExtraService: VisiteExtraService) {}

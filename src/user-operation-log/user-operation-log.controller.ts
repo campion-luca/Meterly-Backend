@@ -5,12 +5,14 @@ import {
   Body,
   Patch,
   Param,
-  Delete,
+  Delete, UseGuards,
 } from '@nestjs/common';
 import { UserOperationLogService } from './user-operation-log.service';
 import { CreateUserOperationLogDto } from './dto/create-user-operation-log.dto';
 import { UpdateUserOperationLogDto } from './dto/update-user-operation-log.dto';
+import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 
+@UseGuards(JwtAuthGuard)
 @Controller('user-operation-logs')
 export class UserOperationLogController {
   constructor(private readonly service: UserOperationLogService) {}

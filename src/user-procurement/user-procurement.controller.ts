@@ -16,6 +16,7 @@ import { UserProcurement } from './user-procurement.entity';
 import { ResponseUserProcurementDto } from './dto/response-user-procurement.dto';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 
+@UseGuards(JwtAuthGuard)
 @Controller('operators-procurements')
 export class UserProcurementController {
   constructor(
@@ -27,7 +28,7 @@ export class UserProcurementController {
   findAll() {
     return this.service.findAll();
   }
-  @UseGuards(JwtAuthGuard)
+
   @Get('by-operator')
   async findByOperator(
     @Req() req: Request & { user: { user_id: number } },

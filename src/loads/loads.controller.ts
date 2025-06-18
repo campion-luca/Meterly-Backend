@@ -17,6 +17,7 @@ import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 import { User } from '../users/user.entity';
 import { UserService } from '../users/user.service';
 
+@UseGuards(JwtAuthGuard)
 @Controller('loads')
 export class LoadController {
   constructor(
@@ -24,7 +25,6 @@ export class LoadController {
     private readonly userService: UserService,
   ) {}
 
-  @UseGuards(JwtAuthGuard)
   @Get()
   async findByWorkAndProcurement(
     @Req() req: Request & { user: User },

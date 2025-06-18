@@ -14,8 +14,14 @@ import { WorkService } from './work.service';
 import { Work } from './work.entity';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 import { UserService } from '../users/user.service';
-import { User } from '../users/user.entity';
+import { RolesGuard } from '../common/roles.guard';
+import { Roles } from '../common/roles.decorator';
+import { AuthenticatedRequest } from '../common/authenticated-request.interface';
 
+@UseGuards(JwtAuthGuard, RolesGuard)
+@Roles('SUPERADMIN', 'ADMIN', 'SUPERVISOR')
+// Gestione del token e autorizzazioni per ruolo.
+// Si può fare per tutto il controller o per singolo endpoint.
 @Controller('works')
 export class WorkController {
   constructor(
@@ -23,12 +29,9 @@ export class WorkController {
     private readonly userService: UserService,
   ) {}
 
-  @UseGuards(JwtAuthGuard)
   @Get()
-  async findAll(@Req() req: Request & { user: User }): Promise<Work[]> {
-    const userId = req.user.user_id;
-
-    const user = await this.userService.findOne(userId, {
+  async findAll(@Req() req: AuthenticatedRequest): Promise<Work[]> {
+    const user = await this.userService.findOne(req.user.user_id, {
       relations: ['selectedProcurement'],
     });
 

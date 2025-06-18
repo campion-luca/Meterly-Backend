@@ -9,7 +9,6 @@ export class Role {
   @Column({ length: 50 })
   role_name: string;
 
-  @OneToMany(() => User, user => user.role)
+  @OneToMany(() => User, (user) => user.role)
   users: User[];
 }
-

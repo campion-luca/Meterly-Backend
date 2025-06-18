@@ -17,13 +17,14 @@ import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 import { User } from '../users/user.entity';
 import { UserService } from '../users/user.service';
 
+@UseGuards(JwtAuthGuard)
 @Controller('utenze')
 export class UtenzeController {
   constructor(
     private readonly utenzeService: UtenzeService,
     private readonly userService: UserService,
   ) {}
-  @UseGuards(JwtAuthGuard)
+
   @Get()
   async findAll(
     @Req() req: Request & { user: User },
