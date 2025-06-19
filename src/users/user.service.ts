@@ -63,11 +63,13 @@ export class UserService {
       relations: options?.relations ?? [],
     });
 
-    return users.map((user) => ({
-      user_id: user.user_id,
-      first_name: user.masterData.first_name,
-      last_name: user.masterData.last_name,
-    }));
+    return users
+      .filter((user) => user.masterData)
+      .map((user) => ({
+        user_id: user.user_id,
+        first_name: user.masterData.first_name,
+        last_name: user.masterData.last_name,
+      }));
   }
 
   async findOne(id: number, options?: { relations?: string[] }): Promise<User> {
