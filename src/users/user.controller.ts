@@ -6,7 +6,6 @@ import {
   Param,
   Body,
   Put,
-  UseGuards,
   UnauthorizedException,
   ForbiddenException,
   Req,
@@ -16,22 +15,23 @@ import { User } from './user.entity';
 import { CreateOperatorDto } from './dto/create-operator.dto';
 import { UserResponseDto } from './dto/response-operator.dto';
 import { SetProcurementDto } from './dto/set-procurement.dto';
-import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 import { AuthenticatedRequest } from '../common/authenticated-request.interface';
+import { Roles } from '../common/roles.decorator';
 
-@UseGuards(JwtAuthGuard)
 @Controller('operators')
 export class UserController {
   constructor(private readonly operatorsService: UserService) {}
 
+  @Roles('SUPERADMIN', 'ADMIN', 'SUPERVISOR')
   @Get()
   async findAll(@Req() req: AuthenticatedRequest): Promise<User[]> {
+    console.log('user in request:', req.user);
     const user = req.user;
 
     const role = req.user.role;
     const isAdmin = role === 'ADMIN' || role === 'SUPERADMIN';
     const isSupervisor = role === 'SUPERVISOR';
-
+    console.log(isSupervisor);
     if (isAdmin) {
       // Admin o Superadmin vede tutti
       return this.operatorsService.findAll({
@@ -72,11 +72,13 @@ export class UserController {
     return this.operatorsService.findOne(id);
   }
 
+  @Roles('SUPERADMIN', 'ADMIN')
   @Post()
   async create(@Body() createOperatorDto: CreateOperatorDto) {
     return this.operatorsService.create(createOperatorDto);
   }
 
+  @Roles('SUPERADMIN', 'ADMIN')
   @Put(':id')
   update(
     @Param('id') id: number,
@@ -85,6 +87,7 @@ export class UserController {
     return this.operatorsService.update(id, updateData);
   }
 
+  @Roles('SUPERADMIN', 'ADMIN')
   @Delete(':id')
   delete(@Param('id') id: number): Promise<void> {
     return this.operatorsService.delete(id);

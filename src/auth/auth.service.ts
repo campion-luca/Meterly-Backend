@@ -33,7 +33,7 @@ export class AuthService {
 
     const payload = {
       sub: operator.user_id,
-      role: operator.role,
+      role: operator.role.role_name,
     };
 
     return {

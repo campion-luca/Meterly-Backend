@@ -1,6 +1,7 @@
 import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { ConfigModule, ConfigService } from '@nestjs/config';
+import { APP_GUARD } from '@nestjs/core';
 import { AuthModule } from './auth/auth.module';
 import { User } from './users/user.entity';
 import { Role } from './roles/roles.entity';
@@ -38,6 +39,9 @@ import { AutolettureModule } from './autolettura/autolettura.module';
 import { Autolettura } from './autolettura/autolettura.entity';
 import { ProtectedModule } from './protected/protected.module';
 import { TtsWebhookModule } from './lorawan/lorawan.module';
+import { JwtAuthGuard } from './auth/jwt-auth.guard';
+
+import { RolesGuard } from './common/roles.guard';
 
 @Module({
   imports: [
@@ -101,6 +105,16 @@ import { TtsWebhookModule } from './lorawan/lorawan.module';
       inject: [ConfigService],
     }),
     AuthModule,
+  ],
+  providers: [
+    {
+      provide: APP_GUARD,
+      useClass: JwtAuthGuard,
+    },
+    {
+      provide: APP_GUARD,
+      useClass: RolesGuard,
+    },
   ],
 })
 export class AppModule {}
