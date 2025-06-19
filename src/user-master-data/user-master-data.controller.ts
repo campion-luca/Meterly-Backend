@@ -6,15 +6,14 @@ import {
   Delete,
   Param,
   Body,
-  UseGuards,
 } from '@nestjs/common';
 import { UserMasterDataService } from './user-master-data.service';
 import { CreateUserMasterDataDto } from './dto/create-user-master-data.dto';
 import { UpdateUserMasterDataDto } from './dto/update-user-master-data.dto';
 import { UserMasterData } from './user-master-data.entity';
-import { JwtAuthGuard } from '../auth/jwt-auth.guard';
+import { Roles } from '../common/roles.decorator';
 
-@UseGuards(JwtAuthGuard)
+@Roles('SUPERADMIN', 'ADMIN')
 @Controller('user-master-data')
 export class UserMasterDataController {
   constructor(private readonly service: UserMasterDataService) {}
