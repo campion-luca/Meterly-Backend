@@ -93,10 +93,11 @@ export class UserController {
     return this.operatorsService.delete(id);
   }
 
+  @Roles('SUPERADMIN', 'ADMIN', 'SUPERVISOR')
   @Post('/set-procurement')
   async setProcurement(
     @Body() body: SetProcurementDto,
-    @Req() req: Request & { user: User },
+    @Req() req: AuthenticatedRequest,
   ) {
     const userId = req.user.user_id;
     const { procurementId } = body;

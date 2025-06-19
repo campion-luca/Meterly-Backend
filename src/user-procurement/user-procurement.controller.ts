@@ -15,6 +15,8 @@ import { CreateUserProcurementDto } from './dto/create-user-procurement.dto';
 import { UserProcurement } from './user-procurement.entity';
 import { ResponseUserProcurementDto } from './dto/response-user-procurement.dto';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard';
+import { Roles } from '../common/roles.decorator';
+import { AuthenticatedRequest } from '../common/authenticated-request.interface';
 
 @UseGuards(JwtAuthGuard)
 @Controller('operators-procurements')
@@ -28,10 +30,10 @@ export class UserProcurementController {
   findAll() {
     return this.service.findAll();
   }
-
+  @Roles('SUPERADMIN', 'ADMIN', 'SUPERVISOR')
   @Get('by-operator')
   async findByOperator(
-    @Req() req: Request & { user: { user_id: number } },
+    @Req() req: AuthenticatedRequest,
   ): Promise<UserProcurement[]> {
     const userId = req.user.user_id;
     return this.service.findByOperator(userId);
