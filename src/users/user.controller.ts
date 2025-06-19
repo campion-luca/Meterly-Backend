@@ -71,6 +71,7 @@ export class UserController {
     });
   }
 
+  @Roles('SUPERADMIN', 'ADMIN')
   @Get(':id')
   findOne(@Param('id') id: number): Promise<User> {
     return this.operatorsService.findOne(id);
