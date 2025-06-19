@@ -6,15 +6,15 @@ import {
   Delete,
   Param,
   Body,
-  UseGuards,
 } from '@nestjs/common';
 import { ContractingAuthorityService } from './contracting-authority.service';
 import { ContractingAuthority } from './contracting-authority.entity';
 import { ResponseContractingAuthorityDto } from './dto/response-contracting-authority.dto';
 import { UpdateContractingAuthorityDto } from './dto/update-contracting-authority.dto';
 import { CreateContractingAuthorityDto } from './dto/create-contracting-authority.dto';
-import { JwtAuthGuard } from '../auth/jwt-auth.guard';
-@UseGuards(JwtAuthGuard)
+import { Roles } from '../common/roles.decorator';
+
+@Roles('SUPERADMIN', 'ADMIN')
 @Controller('entities')
 export class EntityConfigController {
   constructor(

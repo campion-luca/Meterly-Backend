@@ -21,7 +21,19 @@ export class EmploymentContractService {
     private userRepo: Repository<User>,
   ) {}
 
+  async deactivateExpiredContracts(): Promise<void> {
+    await this.contractRepo
+      .createQueryBuilder()
+      .update(EmploymentContract)
+      .set({ is_active: false })
+      .where('termination_date IS NOT NULL')
+      .andWhere('termination_date < CURRENT_DATE')
+      .andWhere('is_active = true')
+      .execute();
+  }
+
   async findAll(): Promise<EmploymentContract[]> {
+    await this.deactivateExpiredContracts();
     return this.contractRepo.find({
       relations: ['user', 'user.masterData'],
     });

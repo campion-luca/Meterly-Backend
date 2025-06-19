@@ -7,13 +7,12 @@ import {
   Param,
   Body,
   ParseIntPipe,
-  UseGuards,
 } from '@nestjs/common';
 import { CompanyService } from './company.service';
 import { Company } from './company.entity';
-import { JwtAuthGuard } from '../auth/jwt-auth.guard';
+import { Roles } from '../common/roles.decorator';
 
-@UseGuards(JwtAuthGuard)
+@Roles('SUPERADMIN', 'ADMIN')
 @Controller('companies')
 export class CompanyController {
   constructor(private readonly companyService: CompanyService) {}

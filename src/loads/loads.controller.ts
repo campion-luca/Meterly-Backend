@@ -7,17 +7,16 @@ import {
   Param,
   Body,
   Query,
-  UseGuards,
   Req,
   UnauthorizedException,
 } from '@nestjs/common';
 import { LoadService } from './loads.service';
 import { Load } from './loads.entity';
-import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 import { User } from '../users/user.entity';
 import { UserService } from '../users/user.service';
+import { Roles } from '../common/roles.decorator';
 
-@UseGuards(JwtAuthGuard)
+@Roles('SUPERADMIN', 'ADMIN', 'SUPERVISOR')
 @Controller('loads')
 export class LoadController {
   constructor(

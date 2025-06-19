@@ -64,6 +64,7 @@ export class UserController {
     );
   }
 
+  @Roles('SUPERADMIN', 'ADMIN', 'SUPERVISOR')
   @Get('/only-user')
   findOnlyUser(): Promise<UserResponseDto[]> {
     return this.operatorsService.findOnlyUser({
