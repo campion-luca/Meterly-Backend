@@ -63,4 +63,31 @@ export class UserOperationLogService {
   remove(id: number) {
     return this.operationRepo.delete(id);
   }
+
+  async logOperation({
+    userId,
+    operationType,
+    operationDescription,
+    targetTable,
+    targetRecordId,
+  }: {
+    userId: number;
+    operationType: string;
+    operationDescription?: string;
+    targetTable?: string;
+    targetRecordId?: number;
+  }) {
+    const user = await this.userRepo.findOneBy({ user_id: userId });
+    if (!user) throw new Error('User not found');
+
+    const log = this.operationRepo.create({
+      user,
+      operationType,
+      operationDescription,
+      targetTable,
+      targetRecordId,
+    });
+
+    return this.operationRepo.save(log);
+  }
 }

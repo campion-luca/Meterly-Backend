@@ -17,6 +17,7 @@ import { UserService } from '../users/user.service';
 import { RolesGuard } from '../common/roles.guard';
 import { Roles } from '../common/roles.decorator';
 import { AuthenticatedRequest } from '../common/authenticated-request.interface';
+import { UserOperationLogService } from '../user-operation-log/user-operation-log.service';
 
 @UseGuards(JwtAuthGuard, RolesGuard)
 @Roles('SUPERADMIN', 'ADMIN', 'SUPERVISOR')
@@ -27,6 +28,7 @@ export class WorkController {
   constructor(
     private readonly workService: WorkService,
     private readonly userService: UserService,
+    private readonly operationLogService: UserOperationLogService,
   ) {}
 
   @Get()
@@ -58,7 +60,18 @@ export class WorkController {
   }
 
   @Delete(':id')
-  delete(@Param('id') id: number): Promise<void> {
-    return this.workService.delete(id);
+  async delete(
+    @Param('id') id: number,
+    @Req() req: AuthenticatedRequest,
+  ): Promise<void> {
+    await this.workService.delete(id);
+
+    await this.operationLogService.logOperation({
+      userId: req.user.user_id,
+      operationType: 'DELETE',
+      operationDescription: `Deleted work with ID ${id}`,
+      targetTable: 'works',
+      targetRecordId: id,
+    });
   }
 }

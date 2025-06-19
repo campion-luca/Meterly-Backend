@@ -6,7 +6,6 @@ import {
   Query,
   Param,
   Body,
-  UseGuards,
   Req,
 } from '@nestjs/common';
 import { UserProcurementService } from './user-procurement.service';
@@ -14,11 +13,10 @@ import { UserService } from '../users/user.service';
 import { CreateUserProcurementDto } from './dto/create-user-procurement.dto';
 import { UserProcurement } from './user-procurement.entity';
 import { ResponseUserProcurementDto } from './dto/response-user-procurement.dto';
-import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 import { Roles } from '../common/roles.decorator';
 import { AuthenticatedRequest } from '../common/authenticated-request.interface';
 
-@UseGuards(JwtAuthGuard)
+@Roles('SUPERADMIN', 'ADMIN')
 @Controller('operators-procurements')
 export class UserProcurementController {
   constructor(
@@ -30,7 +28,6 @@ export class UserProcurementController {
   findAll() {
     return this.service.findAll();
   }
-  @Roles('SUPERADMIN', 'ADMIN', 'SUPERVISOR')
   @Get('by-operator')
   async findByOperator(
     @Req() req: AuthenticatedRequest,

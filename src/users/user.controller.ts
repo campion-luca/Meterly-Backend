@@ -17,10 +17,14 @@ import { UserResponseDto } from './dto/response-operator.dto';
 import { SetProcurementDto } from './dto/set-procurement.dto';
 import { AuthenticatedRequest } from '../common/authenticated-request.interface';
 import { Roles } from '../common/roles.decorator';
+import { UserOperationLogService } from '../user-operation-log/user-operation-log.service';
 
 @Controller('operators')
 export class UserController {
-  constructor(private readonly operatorsService: UserService) {}
+  constructor(
+    private readonly operatorsService: UserService,
+    private readonly operationLogService: UserOperationLogService,
+  ) {}
 
   @Roles('SUPERADMIN', 'ADMIN', 'SUPERVISOR')
   @Get()
@@ -74,8 +78,19 @@ export class UserController {
 
   @Roles('SUPERADMIN', 'ADMIN')
   @Post()
-  async create(@Body() createOperatorDto: CreateOperatorDto) {
-    return this.operatorsService.create(createOperatorDto);
+  async create(
+    @Req() req: AuthenticatedRequest,
+    @Body() createOperatorDto: CreateOperatorDto,
+  ) {
+    await this.operatorsService.create(createOperatorDto);
+
+    await this.operationLogService.logOperation({
+      userId: req.user.user_id,
+      operationType: 'CREATE',
+      operationDescription: `User: ${req.user.user_id} create a work`,
+      targetTable: 'works',
+      targetRecordId: req.user.user_id,
+    });
   }
 
   @Roles('SUPERADMIN', 'ADMIN')
@@ -89,8 +104,18 @@ export class UserController {
 
   @Roles('SUPERADMIN', 'ADMIN')
   @Delete(':id')
-  delete(@Param('id') id: number): Promise<void> {
-    return this.operatorsService.delete(id);
+  async delete(
+    @Param('id') id: number,
+    @Req() req: AuthenticatedRequest,
+  ): Promise<void> {
+    await this.operatorsService.delete(id);
+    await this.operationLogService.logOperation({
+      userId: req.user.user_id,
+      operationType: 'DELETE',
+      operationDescription: `Deleted user with ID ${id}`,
+      targetTable: 'users',
+      targetRecordId: id,
+    });
   }
 
   @Roles('SUPERADMIN', 'ADMIN', 'SUPERVISOR')

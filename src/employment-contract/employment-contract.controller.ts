@@ -6,15 +6,14 @@ import {
   Delete,
   Param,
   Body,
-  UseGuards,
 } from '@nestjs/common';
 import { EmploymentContractService } from './employment-contract.service';
 import { CreateEmploymentContractDto } from './dto/create-employment-contract.dto';
 import { UpdateEmploymentContractDto } from './dto/update-employment-contract.dto';
 import { EmploymentContractResponseDto } from './dto/employment-contract-response.dto';
-import { JwtAuthGuard } from '../auth/jwt-auth.guard';
+import { Roles } from '../common/roles.decorator';
 
-@UseGuards(JwtAuthGuard)
+@Roles('SUPERADMIN', 'ADMIN')
 @Controller('employment-contracts')
 export class EmploymentContractController {
   constructor(private readonly contractService: EmploymentContractService) {}

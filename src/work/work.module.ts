@@ -4,9 +4,14 @@ import { Work } from './work.entity';
 import { WorkService } from './work.service';
 import { WorkController } from './work.controller';
 import { UserModule } from '../users/user.module';
+import { UserOperationLogModule } from '../user-operation-log/user-operation-log.module';
 
 @Module({
-  imports: [TypeOrmModule.forFeature([Work]), UserModule],
+  imports: [
+    TypeOrmModule.forFeature([Work]),
+    UserModule,
+    UserOperationLogModule,
+  ],
   providers: [WorkService],
   controllers: [WorkController],
 })
