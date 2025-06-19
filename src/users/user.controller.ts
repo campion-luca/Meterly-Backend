@@ -17,6 +17,7 @@ import { CreateOperatorDto } from './dto/create-operator.dto';
 import { UserResponseDto } from './dto/response-operator.dto';
 import { SetProcurementDto } from './dto/set-procurement.dto';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard';
+import { AuthenticatedRequest } from '../common/authenticated-request.interface';
 
 @UseGuards(JwtAuthGuard)
 @Controller('operators')
@@ -24,10 +25,10 @@ export class UserController {
   constructor(private readonly operatorsService: UserService) {}
 
   @Get()
-  async findAll(@Req() req: Request & { user: User }): Promise<User[]> {
+  async findAll(@Req() req: AuthenticatedRequest): Promise<User[]> {
     const user = req.user;
 
-    const role = user.role?.role_name;
+    const role = req.user.role;
     const isAdmin = role === 'ADMIN' || role === 'SUPERADMIN';
     const isSupervisor = role === 'SUPERVISOR';
 
@@ -76,7 +77,6 @@ export class UserController {
     return this.operatorsService.create(createOperatorDto);
   }
 
-  @UseGuards(JwtAuthGuard)
   @Put(':id')
   update(
     @Param('id') id: number,
@@ -85,14 +85,12 @@ export class UserController {
     return this.operatorsService.update(id, updateData);
   }
 
-  @UseGuards(JwtAuthGuard)
   @Delete(':id')
   delete(@Param('id') id: number): Promise<void> {
     return this.operatorsService.delete(id);
   }
 
   @Post('/set-procurement')
-  @UseGuards(JwtAuthGuard)
   async setProcurement(
     @Body() body: SetProcurementDto,
     @Req() req: Request & { user: User },
