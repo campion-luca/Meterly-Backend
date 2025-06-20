@@ -1,10 +1,15 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import {
+  Injectable,
+  NotFoundException,
+  BadRequestException,
+} from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { LoadAssignment } from './load-assignment.entity';
 import { CreateLoadAssignmentDto } from './dto/create-load-assignment.dto';
 import { Load } from '../loads/loads.entity';
 import { User } from '../users/user.entity';
+import { QueryFailedError } from 'typeorm';
 
 @Injectable()
 export class LoadAssignmentService {
@@ -60,7 +65,22 @@ export class LoadAssignmentService {
       deassigned_date: data.deassigned_date,
     });
 
-    return await this.loadAssignmentRepository.save(assignment);
+    try {
+      return await this.loadAssignmentRepository.save(assignment);
+    } catch (error) {
+      if (
+        error instanceof QueryFailedError &&
+        (error as any).code === '23505'
+      ) {
+        throw new BadRequestException(
+          `The user is already assigned to this load (load_id: ${data.load}, user_id: ${data.user})`,
+        );
+      }
+
+      throw new BadRequestException(
+        `Unexpected error during assignment creation: ${error.message || error}`,
+      );
+    }
   }
 
   async update(
