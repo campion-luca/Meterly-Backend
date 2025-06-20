@@ -10,6 +10,7 @@ import {
 import { LoadAssignmentService } from './load-assignment.service';
 import { LoadAssignment } from './load-assignment.entity';
 import { Roles } from '../common/roles.decorator';
+import { CreateLoadAssignmentDto } from './dto/create-load-assignment.dto';
 
 @Roles('SUPERADMIN', 'ADMIN', 'SUPERVISOR')
 @Controller('load-assignments')
@@ -27,8 +28,8 @@ export class LoadAssignmentController {
   }
 
   @Post()
-  create(@Body() data: Partial<LoadAssignment>): Promise<LoadAssignment> {
-    return this.service.create(data);
+  create(@Body() dto: CreateLoadAssignmentDto): Promise<LoadAssignment> {
+    return this.service.create(dto);
   }
 
   @Put(':id')

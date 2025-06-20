@@ -2,12 +2,21 @@ import { Injectable, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { LoadAssignment } from './load-assignment.entity';
+import { CreateLoadAssignmentDto } from './dto/create-load-assignment.dto';
+import { Load } from '../loads/loads.entity';
+import { User } from '../users/user.entity';
 
 @Injectable()
 export class LoadAssignmentService {
   constructor(
     @InjectRepository(LoadAssignment)
     private readonly loadAssignmentRepository: Repository<LoadAssignment>,
+
+    @InjectRepository(Load)
+    private readonly loadRepository: Repository<Load>,
+
+    @InjectRepository(User)
+    private readonly userRepository: Repository<User>,
   ) {}
 
   async findAll(): Promise<LoadAssignment[]> {
@@ -27,9 +36,31 @@ export class LoadAssignmentService {
     return assignment;
   }
 
-  async create(data: Partial<LoadAssignment>): Promise<LoadAssignment> {
-    const newAssignment = this.loadAssignmentRepository.create(data);
-    return this.loadAssignmentRepository.save(newAssignment);
+  async create(data: CreateLoadAssignmentDto): Promise<LoadAssignment> {
+    const load = await this.loadRepository.findOne({
+      where: { load_id: data.load },
+    });
+
+    if (!load) {
+      throw new NotFoundException(`Load with ID ${data.load} not found`);
+    }
+
+    const user = await this.userRepository.findOne({
+      where: { user_id: data.user },
+    });
+
+    if (!user) {
+      throw new NotFoundException(`User with ID ${data.user} not found`);
+    }
+
+    const assignment = this.loadAssignmentRepository.create({
+      load,
+      user,
+      assigned_date: data.assigned_date,
+      deassigned_date: data.deassigned_date,
+    });
+
+    return await this.loadAssignmentRepository.save(assignment);
   }
 
   async update(
