@@ -15,6 +15,7 @@ import { UserService } from '../users/user.service';
 import { Roles } from '../common/roles.decorator';
 import { AuthenticatedRequest } from '../common/authenticated-request.interface';
 import { UserOperationLogService } from '../user-operation-log/user-operation-log.service';
+import { WorkWithCountsDto } from './dto/work-with-counts.dto';
 
 @Controller('works')
 export class WorkController {
@@ -26,7 +27,9 @@ export class WorkController {
 
   @Roles('SUPERADMIN', 'ADMIN', 'SUPERVISOR', 'VISITOR')
   @Get()
-  async findAll(@Req() req: AuthenticatedRequest): Promise<Work[]> {
+  async findAll(
+    @Req() req: AuthenticatedRequest,
+  ): Promise<WorkWithCountsDto[]> {
     const user = await this.userService.findOne(req.user.user_id, {
       relations: ['selectedProcurement'],
     });

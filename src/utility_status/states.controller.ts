@@ -6,16 +6,15 @@ import {
   Delete,
   Param,
   Body,
-  UseGuards,
 } from '@nestjs/common';
 import { StatesService } from './states.service';
-import { JwtAuthGuard } from '../auth/jwt-auth.guard';
+import { Public } from '../common/public.decorator';
 
-@UseGuards(JwtAuthGuard)
 @Controller('states')
 export class StatesController {
   constructor(private readonly statesService: StatesService) {}
 
+  @Public()
   @Get()
   findAll() {
     return this.statesService.findAll();
