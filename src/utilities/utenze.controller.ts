@@ -12,9 +12,9 @@ import {
 } from '@nestjs/common';
 import { UtenzeService } from './utenze.service';
 import { Utility } from './utenze.entity';
-import { User } from '../users/user.entity';
 import { UserService } from '../users/user.service';
 import { Roles } from '../common/roles.decorator';
+import { AuthenticatedRequest } from '../common/authenticated-request.interface';
 
 @Controller('utenze')
 export class UtenzeController {
@@ -26,7 +26,7 @@ export class UtenzeController {
   @Roles('SUPERADMIN', 'ADMIN', 'SUPERVISOR')
   @Get()
   async findAll(
-    @Req() req: Request & { user: User },
+    @Req() req: AuthenticatedRequest,
     @Query('work_name') workId: string,
   ): Promise<Utility[]> {
     const userId = req.user.user_id;
