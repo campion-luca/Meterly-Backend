@@ -26,7 +26,4 @@ export class LoadWithCountsDto {
   counts: {
     [key: string]: number;
   };
-
-  @IsNumber()
-  total: number;
 }

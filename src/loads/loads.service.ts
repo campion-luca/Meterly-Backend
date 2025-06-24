@@ -81,15 +81,9 @@ export class LoadService {
         normalizedCounts[state.state_code] = counts[state.state_code] ?? 0;
       }
 
-      const total = Object.values(normalizedCounts).reduce(
-        (sum, val) => sum + val,
-        0,
-      );
-
       return {
         ...load,
         counts: normalizedCounts,
-        total,
       };
     });
   }
