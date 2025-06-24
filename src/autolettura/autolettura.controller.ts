@@ -1,8 +1,10 @@
 import { Body, Controller, Delete, Get, Param, Post } from '@nestjs/common';
 import { AutolettureService } from './autolettura.service';
 import { CreateAutoletturaDto } from './dto/create-autolettura.dto';
+import { Roles } from '../common/roles.decorator';
 
-@Controller('autoletture')
+@Roles('SUPERADMIN', 'ADMIN', 'SUPERVISOR')
+@Controller('teleletture')
 export class AutolettureController {
   constructor(private readonly service: AutolettureService) {}
 
