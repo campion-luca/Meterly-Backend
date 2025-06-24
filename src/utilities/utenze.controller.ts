@@ -11,10 +11,11 @@ import {
   UnauthorizedException,
 } from '@nestjs/common';
 import { UtenzeService } from './utenze.service';
-import { Utility } from './utenze.entity';
 import { UserService } from '../users/user.service';
 import { Roles } from '../common/roles.decorator';
 import { AuthenticatedRequest } from '../common/authenticated-request.interface';
+import { UtilityPublicDto } from './dto/response-utilities.dto';
+import { toUtilityPublicDto } from './dto/toUtilityPublicDto.dto';
 
 @Controller('utenze')
 export class UtenzeController {
@@ -28,7 +29,7 @@ export class UtenzeController {
   async findAll(
     @Req() req: AuthenticatedRequest,
     @Query('work_name') workId: string,
-  ): Promise<Utility[]> {
+  ): Promise<UtilityPublicDto[]> {
     const userId = req.user.user_id;
 
     const user = await this.userService.findOne(userId, {
@@ -38,10 +39,12 @@ export class UtenzeController {
     if (!user?.selectedProcurement) {
       throw new UnauthorizedException('Nessun procurement selezionato');
     }
-    return this.utenzeService.findAll(
+    const utenze = await this.utenzeService.findAll(
       workId,
       Number(user.selectedProcurement.procurement_id),
     );
+
+    return utenze.map(toUtilityPublicDto);
   }
 
   @Roles('SUPERADMIN', 'ADMIN', 'SUPERVISOR')
