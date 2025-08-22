@@ -1,0 +1,15 @@
+# Dev-friendly backend Dockerfile (matches your previous style)
+FROM node:20-alpine
+
+WORKDIR /app
+
+COPY package*.json ./
+RUN npm install
+
+COPY . .
+
+# Ensure backend listens on 0.0.0.0:3000
+ENV HOST=0.0.0.0
+EXPOSE 3000
+
+CMD ["npm", "run", "start:dev"]

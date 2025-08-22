@@ -1,11 +1,32 @@
 services:
   backend:
-    build: .
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
     container_name: meterly-backend
     env_file:
       - .env
+    environment:
+      - DECODER_HOST=decoder
+      - DECODER_PORT=4001
     ports:
       - "3000:3000"
+    depends_on:
+      - decoder
+    networks:
+      - meterly-net
+
+  decoder:
+    build:
+      context: .
+      dockerfile: Dockerfile.decoder
+    container_name: meterly-decoder
+    env_file:
+      - .env
+    environment:
+      - DECODER_PORT=4001
+    expose:
+      - "4001"
     networks:
       - meterly-net
 

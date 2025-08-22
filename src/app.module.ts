@@ -42,6 +42,10 @@ import { TtsWebhookModule } from './lorawan/lorawan.module';
 import { JwtAuthGuard } from './auth/jwt-auth.guard';
 
 import { RolesGuard } from './common/roles.guard';
+import { SmartVisitsModule } from './smart-visits/smart-visits.module';
+import { SmartExtraVisitsModule } from './smart-extra-visits/smart-extra-visits.module';
+import { SmartVisits } from './smart-visits/smart-visits.entity';
+import { SmartExtraVisits } from './smart-extra-visits/smart-extra-visits.entity';
 
 @Module({
   imports: [
@@ -72,6 +76,8 @@ import { RolesGuard } from './common/roles.guard';
         UserProcurementModule,
         AutolettureModule,
         TtsWebhookModule,
+        SmartVisitsModule,
+        SmartExtraVisitsModule,
       ],
       useFactory: (configService: ConfigService) => ({
         type: 'postgres',
@@ -99,6 +105,8 @@ import { RolesGuard } from './common/roles.guard';
           State,
           ExtraVisit,
           UserProcurement,
+          SmartVisits,
+          SmartExtraVisits,
         ],
         synchronize: false,
       }),

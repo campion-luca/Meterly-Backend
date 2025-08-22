@@ -24,10 +24,23 @@ export class LoadAssignmentService {
     private readonly userRepository: Repository<User>,
   ) {}
 
-  async findAll(): Promise<LoadAssignment[]> {
-    return this.loadAssignmentRepository.find({
-      relations: ['load', 'user'],
-    });
+  async findAllFiltered(
+    userId: number,
+    procurementId: number,
+  ): Promise<LoadAssignment[]> {
+    return this.loadAssignmentRepository
+      .createQueryBuilder('la')
+      .leftJoinAndSelect('la.load', 'load')
+      .leftJoinAndSelect('load.work', 'work')
+      .leftJoinAndSelect('la.user', 'user')
+      .leftJoinAndSelect('load.utilities', 'utilities')
+      .leftJoinAndSelect('utilities.status', 'status')
+      .where('la.user_id = :userId', { userId })
+      .andWhere('work.procurement_id = :procurementId', { procurementId })
+      .andWhere('user.is_active = true')
+      .andWhere('load.is_active = true')
+      .andWhere('work.is_active = true')
+      .getMany();
   }
 
   async findOne(id: number): Promise<LoadAssignment> {
