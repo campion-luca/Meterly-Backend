@@ -16,7 +16,7 @@ import { CreateLoadAssignmentDto } from './dto/create-load-assignment.dto';
 import { AuthenticatedRequest } from '../common/authenticated-request.interface';
 import { UserService } from '../users/user.service';
 
-@Roles('SUPERADMIN', 'ADMIN', 'SUPERVISOR')
+@Roles('SUPERADMIN', 'ADMIN', 'SUPERVISOR', 'OPERATOR')
 @Controller('load-assignments')
 export class LoadAssignmentController {
   constructor(

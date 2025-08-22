@@ -16,7 +16,7 @@ import { ResponseUserProcurementDto } from './dto/response-user-procurement.dto'
 import { Roles } from '../common/roles.decorator';
 import { AuthenticatedRequest } from '../common/authenticated-request.interface';
 
-@Roles('SUPERADMIN', 'ADMIN')
+@Roles('SUPERADMIN', 'ADMIN', 'OPERATOR')
 @Controller('operators-procurements')
 export class UserProcurementController {
   constructor(

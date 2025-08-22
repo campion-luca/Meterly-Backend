@@ -120,7 +120,7 @@ export class UserController {
     });
   }
 
-  @Roles('SUPERADMIN', 'ADMIN', 'SUPERVISOR')
+  @Roles('SUPERADMIN', 'ADMIN', 'SUPERVISOR', 'OPERATOR')
   @Post('/set-procurement')
   async setProcurement(
     @Body() body: SetProcurementDto,
