@@ -1,15 +1,16 @@
-# Dev-friendly backend Dockerfile (matches your previous style)
 FROM node:20-alpine
 
 WORKDIR /app
 
+# Installa deps in un layer cacheabile
 COPY package*.json ./
-RUN npm install
+RUN npm ci
 
+# Copia il codice (in dev verrà sovrascritto dal bind mount)
 COPY . .
 
-# Ensure backend listens on 0.0.0.0:3000
+ENV NODE_ENV=development
 ENV HOST=0.0.0.0
 EXPOSE 3000
 
-CMD ["npm", "run", "start:dev"]
+CMD ["npm","run","start:dev"]   # nest start --watch

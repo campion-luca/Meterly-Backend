@@ -1,14 +1,14 @@
-# Dev-friendly decoder Dockerfile
 FROM node:20-alpine
 
 WORKDIR /app
 
 COPY package*.json ./
-RUN npm install
+RUN npm ci
 
 COPY . .
 
-# RPC TCP server on 4001 (no HTTP)
+ENV NODE_ENV=development
 EXPOSE 4001
 
-CMD ["npm", "run", "start:decoder"]
+# In dev conviene il watch
+CMD ["npm","run","start:decoder:dev"]  # es. nodemon/ts-node

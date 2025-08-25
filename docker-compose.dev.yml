@@ -1,0 +1,23 @@
+services:
+  backend:
+    environment:
+      - NODE_ENV=development
+      - DECODER_HOST=decoder
+      - DECODER_PORT=4001
+      - CHOKIDAR_USEPOLLING=1
+    volumes:
+      - ./src:/app/src              # monta solo i sorgenti
+      - /app/node_modules           # tieni i moduli nel container
+    command: npm run start:dev      # Nest in watch mode
+
+  decoder:
+    environment:
+      - NODE_ENV=development
+      - DECODER_PORT=4001
+      - CHOKIDAR_USEPOLLING=1
+    volumes:
+      - ./src:/app/src              # include anche src/decoder
+      - /app/node_modules
+    # scegli una delle due righe sotto in base agli script disponibili:
+    command: npm run start:decoder:dev
+    # oppure: command: npx nodemon --watch src/decoder --exec "npx ts-node src/decoder/main.ts"

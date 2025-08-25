@@ -56,6 +56,9 @@ export class DecodableSmartMeterWaterTech implements DecodableSmartMeter {
     const alarmVif = decrypted.slice(17, 18);
     const alarmVife = decrypted.slice(18, 19);
     const alarmFlags = decrypted.slice(19, 21);
+    const binaryString = Array.from(alarmFlags)
+      .map((b) => b.toString(2).padStart(8, '0'))
+      .join('');
 
     const versionDif = decrypted.slice(21, 22);
     const versionVif = decrypted.slice(22, 23);
@@ -81,7 +84,7 @@ export class DecodableSmartMeterWaterTech implements DecodableSmartMeter {
       alarmDif: hex(alarmDif),
       alarmVif: hex(alarmVif),
       alarmVife: hex(alarmVife),
-      alarmFlags: hex(alarmFlags),
+      alarmFlags: binaryString,
       versionDif: hex(versionDif),
       versionVif: hex(versionVif),
       versionVife: hex(versionVife),

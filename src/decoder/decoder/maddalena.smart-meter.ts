@@ -56,6 +56,9 @@ export class DecodableSmartMeterMaddalena implements DecodableSmartMeter {
     const alarmVif = decrypted.slice(15, 16);
     const alarmVife = decrypted.slice(16, 17);
     const alarmFlags = decrypted.slice(17, 21);
+    const binaryString = Array.from(alarmFlags)
+      .map((b) => b.toString(2).padStart(8, '0'))
+      .join('');
 
     const periodicVolumeDif = decrypted.slice(21, 22);
     const periodicVolumeVif = decrypted.slice(22, 23);
@@ -84,7 +87,7 @@ export class DecodableSmartMeterMaddalena implements DecodableSmartMeter {
       alarmDif: hex(alarmDif),
       alarmVif: hex(alarmVif),
       alarmVife: hex(alarmVife),
-      alarmFlags: hex(alarmFlags),
+      alarmFlags: binaryString,
       periodicVolumeDif: hex(periodicVolumeDif),
       periodicVolumeVif: hex(periodicVolumeVif),
       periodicVolumeValue: hex(periodicVolumeValue),
