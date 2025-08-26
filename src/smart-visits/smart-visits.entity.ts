@@ -27,14 +27,11 @@ export class SmartVisits {
   @Column()
   sync_timestamp: Date;
 
-  @Column({ type: 'timestamp', nullable: true })
-  decoded_timestamp: Date | null;
+  @Column({ type: 'varchar', length: 100, nullable: true })
+  decoded_timestamp: string | null;
 
   @Column({ type: 'varchar', length: 50, nullable: true })
   decoded_reading: string | null;
-
-  @Column({ type: 'varchar', length: 50, nullable: true })
-  decoded_version: string | null;
 
   @ManyToOne(() => Utility, (utility) => utility.visits)
   @JoinColumn({ name: 'utility_id' })

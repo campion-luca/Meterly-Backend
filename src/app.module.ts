@@ -46,6 +46,8 @@ import { SmartVisitsModule } from './smart-visits/smart-visits.module';
 import { SmartExtraVisitsModule } from './smart-extra-visits/smart-extra-visits.module';
 import { SmartVisits } from './smart-visits/smart-visits.entity';
 import { SmartExtraVisits } from './smart-extra-visits/smart-extra-visits.entity';
+import { AlarmsEntity } from './alarms/alarms.entity';
+import { VisitAlarms } from './alarms/alarm-visits.entity';
 
 @Module({
   imports: [
@@ -107,8 +109,11 @@ import { SmartExtraVisits } from './smart-extra-visits/smart-extra-visits.entity
           UserProcurement,
           SmartVisits,
           SmartExtraVisits,
+          AlarmsEntity,
+          VisitAlarms,
         ],
         synchronize: false,
+        migrationsRun: false,
       }),
       inject: [ConfigService],
     }),

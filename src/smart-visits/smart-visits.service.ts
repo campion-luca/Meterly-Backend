@@ -17,6 +17,20 @@ import { QueryFailedError } from 'typeorm';
 import type { DatabaseError } from 'pg-protocol';
 
 type WithDriverError = { driverError?: DatabaseError };
+type DecodedAny = Record<string, any>;
+
+function extractDecodedFieldsRaw(d: DecodedAny) {
+  return {
+    decoded_timestamp:
+      d.dateValue === undefined || d.dateValue === null
+        ? null
+        : String(d.dateValue),
+    decoded_reading:
+      d.volumeValue === undefined || d.volumeValue === null
+        ? null
+        : String(d.volumeValue),
+  };
+}
 
 function getPgCode(e: unknown): string | undefined {
   if (e instanceof QueryFailedError) {
@@ -178,6 +192,7 @@ export class SmartVisitsService {
       if (!utility)
         throw new NotFoundException(`Utility ${dto.utility_id} non trovata`);
 
+      // 1.2) Creazione dell'entità con i dati
       const entity = this.visitsRepo.create({
         brand: dto.brand,
         serial_number: dto.serial_number,
@@ -203,6 +218,7 @@ export class SmartVisitsService {
 
     if (savedList.length === 0) return [];
 
+    // 2) Decodifica a batch e aggiornamento colonne (as-is)
     const items = savedList.map((s) => ({
       matricola: s.serial_number,
       marca: s.brand,
@@ -211,22 +227,43 @@ export class SmartVisitsService {
 
     const decodedAll: DecodedSmartMeterInfo[] = [];
     const parts = chunk(items, BATCH_SIZE);
+    const idParts = chunk(
+      savedList.map((s) => s.id),
+      BATCH_SIZE,
+    );
 
-    for (const part of parts) {
+    for (let i = 0; i < parts.length; i++) {
+      const part = parts[i];
+      const ids = idParts[i];
+
       try {
         const decodedPart = await firstValueFrom(
           this.decoderClient
             .send<DecodedSmartMeterInfo[], typeof part>({ cmd: 'decode' }, part)
             .pipe(timeout(RPC_TIMEOUT_MS)),
         );
-        decodedAll.push(...decodedPart);
+
+        if (Array.isArray(decodedPart)) {
+          // Aggiorna riga-per-riga usando l'ordine della risposta
+          await Promise.all(
+            decodedPart.map((d, idx) => {
+              const id = ids[idx];
+              const update = extractDecodedFieldsRaw(d as DecodedAny);
+              return this.visitsRepo.update({ id }, update);
+            }),
+          );
+          decodedAll.push(...decodedPart);
+        }
       } catch (e: unknown) {
         this.logger.warn(
-          `Decodifica batch fallita (${part.length} items): ${e instanceof Error ? e.message : String(e)}`,
+          `Decodifica batch fallita (${part.length} items): ${
+            e instanceof Error ? e.message : String(e)
+          }`,
         );
       }
     }
 
+    // 3) Restituisce un array che contiene un record per ogni visita
     return decodedAll;
   }
 }

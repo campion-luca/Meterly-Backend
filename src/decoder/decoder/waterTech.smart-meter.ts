@@ -77,7 +77,7 @@ export class DecodableSmartMeterWaterTech implements DecodableSmartMeter {
       aesVerification: hex(aesVerification),
       dateDif: hex(dateDif),
       dateVif: hex(dateVif),
-      dateValue: meterDate,
+      dateValue: hex(dateValue),
       volumeDif: hex(volumeDif),
       volumeVif: hex(volumeVif),
       volumeValue: hex(volumeValue),

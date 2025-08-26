@@ -30,7 +30,7 @@ export interface DecodedSmartMeterInfoWaterTech {
   aesVerification: string;
   dateDif: string;
   dateVif: string;
-  dateValue: Date;
+  dateValue: string;
   volumeDif: string;
   volumeVif: string;
   volumeValue: string;
